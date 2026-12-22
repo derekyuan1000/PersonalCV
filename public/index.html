@@ -1,0 +1,705 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Derek Yuan</title>
+<meta name="description" content="Derek Yuan is a student in Cambridge who builds web backends, a UK election tracker, a chess bot and a maths app for the Casio fx-CG50.">
+<meta name="author" content="Derek Yuan">
+<link rel="canonical" href="https://www.derekyuan.co.uk/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.derekyuan.co.uk/">
+<meta property="og:title" content="Derek Yuan">
+<meta property="og:description" content="Projects, writing and a few things to play with, drawn in 64 dots.">
+<meta property="og:image" content="https://www.derekyuan.co.uk/images/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The initials DY drawn in dots">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:creator" content="@derekyuan1000">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light;--ink:#1c1d20;--mid:#5d6068;--line:#c9ccd2;--dy:760px;--pad:0px}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#fff;color:var(--ink);font:18px/1.5 'Hanken Grotesk',Arial,sans-serif;overflow-x:clip}
+h1,h2,p{margin:0}
+a{color:inherit;text-underline-offset:5px}a:hover{text-decoration-thickness:2px}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--ink);outline-offset:4px}
+</style>
+</head>
+<body>
+<style>
+header{position:fixed;inset:0 0 auto;z-index:5;background:rgba(255,255,255,.78);-webkit-backdrop-filter:saturate(1.8) blur(20px);backdrop-filter:saturate(1.8) blur(20px);display:flex;justify-content:space-between;align-items:center;gap:20px;padding:0 clamp(20px,4vw,56px);height:72px}
+header a{font-weight:600;text-decoration:none;padding:12px 0}
+header nav{display:flex;gap:clamp(16px,2.4vw,32px)}
+header nav a{font-weight:500}
+#stops{position:fixed;right:10px;top:50%;transform:translateY(-50%);z-index:5;display:grid}
+#stops button{width:28px;height:24px;border:0;background:none;padding:0;display:grid;place-items:center;cursor:pointer}
+#stops button::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--line);transition:transform .3s,background-color .3s}
+#stops button[aria-current]::before{background:var(--ink);transform:scale(1.6)}
+@media(max-width:859px){#stops{display:none}}
+@media(max-width:480px){header{font-size:16px;height:64px}}
+</style>
+<header>
+<a href="#start">Derek Yuan</a>
+<nav aria-label="Main"><a href="#monolith">Projects</a><a href="#blog">Blog</a><a href="#contact">Contact</a></nav>
+</header>
+<nav id="stops" aria-label="Stops"></nav>
+
+<style>
+main{position:relative;padding:var(--pad) 0}
+section{height:var(--dy);scroll-margin-top:var(--pad);position:relative}
+.t{position:absolute;top:50%;transform:translateY(-50%);left:var(--l);width:var(--w);will-change:transform,opacity;z-index:4}
+section:nth-of-type(even) .t{left:auto;right:var(--l)}
+h1{font-size:clamp(44px,5vw,68px);line-height:1.02;font-weight:600;letter-spacing:-.04em}
+h2{font-size:clamp(30px,3vw,40px);line-height:1.1;font-weight:600;letter-spacing:-.03em}
+.t p{margin-top:10px;color:#45484f;max-width:23em}
+.t .a{margin-top:14px;display:flex;flex-wrap:wrap;gap:6px 20px;align-items:center}
+.t .a a{font-weight:600;color:var(--ink);padding:6px 0}
+.b{border:0;border-radius:99px;background:var(--ink);color:#fff;font-weight:600;font-size:16px;min-height:44px;padding:0 20px;cursor:pointer}
+.b.s{background:none;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
+.b:disabled{opacity:.4;cursor:default}
+.t label{display:block;margin-top:18px;font-weight:600;font-size:16px}
+.f{display:flex;gap:12px;margin-top:4px;align-items:center}
+#math{position:relative;flex:1;height:78px;border-bottom:2px solid var(--ink);cursor:text;overflow:hidden}
+#math:focus-within{border-bottom-width:4px}
+#expr{position:absolute;left:0;top:0;width:100%;height:100%;opacity:0;border:0;padding:0;font-size:16px;pointer-events:none}
+#ink{position:absolute;left:0;top:0;height:100%;min-width:100%;display:inline-flex;align-items:center;white-space:pre;font-size:26px;line-height:1.1}
+#ink .q{display:inline-flex;flex-direction:column;align-items:center;margin:0 3px;vertical-align:middle;font-size:.88em}
+#ink .q>span{display:inline-flex;align-items:center;justify-content:center;min-height:1.1em;padding:1px 5px}
+#ink .q>span:first-child{border-bottom:2px solid var(--ink);align-self:stretch}
+#ink .o{margin:0 .22em}#ink .hole{width:.7em;height:.85em;border:1.5px dashed #767a83}
+#ink .sel{background:#d3d6db}
+#ink .c{width:2px;height:1.1em;margin:0 -1px;background:var(--ink);visibility:hidden}
+#math:focus-within .c{visibility:visible;animation:blink 1.1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+@media (prefers-reduced-motion:reduce){#math .c{animation:none!important}}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+#clear{visibility:hidden}
+#type{position:relative;margin-top:14px;font-size:21px;font-weight:500;line-height:1.45;color:#767a83;cursor:text}
+#type b{font-weight:500;color:var(--ink)}#type u{text-decoration-thickness:3px;text-underline-offset:5px;color:var(--ink)}
+#tin{position:absolute;inset:0;width:100%;height:100%;opacity:0;border:0;padding:0}
+#dots,#caps{position:fixed;inset:0;pointer-events:none;z-index:2}
+#dots{width:100%;height:100%}
+#caps p{position:absolute;white-space:pre-line;text-align:center;font-size:16px;line-height:1.4;color:var(--mid);width:320px;margin-left:-160px;opacity:0}
+#pad{position:fixed;z-index:3;touch-action:none}
+#pad.on{cursor:pointer}#pad.grab{cursor:grab}#pad.grab:active{cursor:grabbing}
+@media(max-width:859px){section .t,section:nth-of-type(even) .t{left:70px;right:20px;width:auto}#caps p{font-size:15px;width:264px;margin-left:-132px}body{font-size:17px}.t p{margin-top:6px}.t label{margin-top:8px}.t .a{margin-top:8px}#type{font-size:18px;margin-top:8px}}
+</style>
+<main>
+<section id="start"><div class="t"><h1>Derek Yuan</h1><p>I’m a student in Cambridge. I build web backends in Spring and Node.js, and on the side I’ve made a UK election tracker, a chess bot and a maths app for my Casio calculator.</p></div></section>
+<section id="monolith"><div class="t"><h2>Monolith</h2><p>My maths app for the Casio fx-CG50. It keeps fractions exact and draws them properly.</p>
+<form id="sum"><label for="expr">Give it a sum</label><div class="f"><div id="math"><div id="ink" aria-hidden="true"></div><input id="expr" value="1/2+1/3" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="40"></div><button class="b">Work it out</button></div></form>
+<div class="a"><a href="https://github.com/derekyuan1000/Monolith-FXCG50">See the code</a></div></div></section>
+<section id="elections"><div class="t"><h2>ElectionTracker</h2><p>Averages Westminster polls and turns them into seats. Pick parties in the dots to build a government.</p>
+<div class="vh" id="parties" role="group" aria-label="Parties in government"></div>
+<div class="a"><a href="https://electiontracker.derekyuan.co.uk">Open the tracker</a><button class="b s" id="clear">Clear</button></div></div></section>
+<section id="stocks"><div class="t"><h2>StockTracker</h2><p>Works out the profit or loss on every lot you buy, on the web, iOS and Android. Drag the hollow dots to try it.</p><div class="a"><a href="https://stocktracker.derekyuan.co.uk">Open StockTracker</a></div></div></section>
+<section id="dragonbot"><div class="t"><h2>DragonBot V2</h2><p>A Lichess bot in Python. It finds its own opponents, manages its clock and takes any engine you plug in.</p><div class="a"><a href="https://github.com/derekyuan1000/DragonBotV2">See the code</a></div></div></section>
+<section id="blog"><div class="t"><h2>Blog</h2><p id="pmeta"></p><p id="ptitle" style="color:var(--ink);font-weight:600;font-size:22px;line-height:1.3;margin-top:4px;min-height:3.9em"></p><div class="a"><a id="plink" href="https://blog.derekyuan.co.uk">Read this one</a><a href="https://blog.derekyuan.co.uk">All posts</a></div></div></section>
+<section id="typing"><div class="t"><h2>167 wpm</h2><p>My best over 15 seconds. Type the line below to get yours.</p>
+<div id="type"><span id="line"></span><input id="tin" aria-label="Type the sentence shown" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"></div>
+<div class="a"><a href="https://monkeytype.com/profile/dyuan">My Monkeytype</a></div></div></section>
+<section id="chess"><div class="t"><h2><span id="blitz"></span> blitz</h2><p>And <span id="rapid"></span> rapid on Lichess, as dereky123. <span id="fresh"></span></p><p style="color:var(--ink);font-weight:600">White to move, mate in one.</p>
+<div class="a"><button class="b" id="show">Show me</button><a href="https://lichess.org/@/dereky123">Challenge me</a></div></div></section>
+<section id="contact"><div class="t"><h2>Say hello</h2><p><a href="mailto:contact@derekyuan.co.uk">contact@derekyuan.co.uk</a></p><div class="a"><a href="https://github.com/derekyuan1000">GitHub</a><a href="https://www.linkedin.com/in/derek-yuan-6900a6406/">LinkedIn</a></div></div></section>
+<section id="tour"><div class="t"><h2>Why 64 dots?</h2><p>A chessboard has 64 squares. Try to visit each one once, moving like a knight.</p>
+<div class="a"><button class="b" id="solve">Solve it</button><button class="b s" id="undo">Undo</button><button class="b s" id="again">Start over</button></div></div></section>
+</main>
+<canvas id="dots" aria-hidden="true"></canvas>
+<div id="caps" aria-live="polite"></div>
+<div id="pad" aria-hidden="true"></div>
+
+<script type="application/json" id="snapshot">
+{"date":"22 December 2026",
+"shares":{"Green":9.6,"Labour":28.2,"SNP":2.7,"Plaid Cymru":1.2,"Lib Dem":9.6,"Others":3.4,"Conservative":22.1,"Reform":21.0},
+"seats":{"Green":56,"Labour":242,"SNP":16,"Plaid Cymru":7,"Lib Dem":56,"Others":20,"Conservative":130,"Reform":123},
+"lichess":{"blitz":2052,"rapid":1981},
+"posts":[
+["Could Burnham save the Labour Party? Makerfield by-election explained","Politics","20 June","3c6f04606bb1"],
+["Anthropic vs the USA: the release of Fable and Mythos 5","Technology","25 June","d779fdac6d55"],
+["Britain’s fourth biggest party that also sells you eggs","Politics","4 July","0b1681311cfa"],
+["Pairs trading: the Wall Street strategy that prints money until it didn’t","Finance","10 July","765e3206f91c"],
+["The iron ceiling: why the first female leader is usually a Conservative","Politics","18 July","3a39e14efe80"],
+["A new start for Burnham? What his first Cabinet tells us","Politics","25 July","1248ec977520"],
+["Could a bin beat Reform? The Clacton by-election explained","Politics","1 August","9d4f75365c9e"],
+["Follow the money: the only AI company actually turning a profit","Finance","8 August","6c4e2c3d8e17"],
+["Fifteen beats twenty: how young chess just got","Chess","15 August","0c6c628c0cb0"],
+["The Burnham bounce: real, fragile, or both?","Politics","22 August","12736efd55be"],
+["SpaceX just bought the second-best coding tool for a first-place price","Technology","29 August","1256a6078c7a"],
+["Britain turned its AI policy into microservices. Nobody wrote the API.","Technology","3 September","1546f6f607f9"],
+["A party that shouldn’t exist: what Germany’s BSW meltdown says","Politics","12 September","13ac760eb9aa"],
+["Disaster for the CDU. Rise of radicalisation in Germany once again?","Politics","18 September","e15cddbd9706"],
+["Are AI stocks actually in a bubble, or is this 1999 vs 2005?","Finance","26 September","0ac89ae81a92"]]}
+</script>
+<script>
+{
+const $ = s => document.querySelector(s);
+const INK = [28, 29, 32], PALE = [205, 208, 213], WHITE = [255, 255, 255], KEY = [110, 114, 123];
+const N = 64, range = n => Array.from({ length: n }, (_, i) => i);
+const clamp = v => Math.max(0, Math.min(1, v)), ease = t => t * t * (3 - 2 * t), mix = (a, b, t) => a + (b - a) * t;
+const still = matchMedia('(prefers-reduced-motion: reduce)');
+const data = JSON.parse($('#snapshot').textContent);
+// Each source answers on its own. If one is down, the page keeps the snapshot above for that part.
+const LIVE = {
+  posts: 'https://blog.derekyuan.co.uk/api/posts',
+  polls: 'https://electiontracker.derekyuan.co.uk/api/projection',
+  chess: 'https://lichess.org/api/user/dereky123'
+};
+
+// ---- Dots. Each picture is 64 of these in a 0..1 box: c colour, r radius, o outline, id what it stands for, t letter ----
+const dot = (x, y, c = INK, r = 1, o = 0, id = null, t = '') => ({ x, y, c, r, o, id, t });
+const square = fn => range(N).map(i => { const d = fn(i % 8, i >> 3, i); d.x = i % 8 / 7; d.y = (i >> 3) / 7; d.id = i; return d; }); // id 0 is the top left
+const on = (r = 1.4) => dot(0, 0, INK, r), off = (r = .7) => dot(0, 0, PALE, r);
+function along(ps, n, close) {
+  const d = [0];
+  for (let i = 1; i < ps.length; i++) d.push(d[i - 1] + Math.hypot(ps[i][0] - ps[i - 1][0], ps[i][1] - ps[i - 1][1]));
+  return range(n).map(k => {
+    const t = d[d.length - 1] * k / (close ? n : n - 1);
+    let i = 0; while (i < ps.length - 2 && d[i + 1] < t) i++;
+    const r = (t - d[i]) / (d[i + 1] - d[i]);
+    return dot(ps[i][0] + r * (ps[i + 1][0] - ps[i][0]), ps[i][1] + r * (ps[i + 1][1] - ps[i][1]), INK, .92);
+  });
+}
+const bitmap = rows => square((x, y) => rows[y][x] === '1' ? on() : off());
+const initials = () => bitmap(['00000000', '11100101', '10010101', '10010101', '10010010', '10010010', '11100010', '00000000']);
+const robot = () => bitmap(['10000001', '11111111', '11111111', '11011011', '11111111', '11000011', '11111111', '01000010'])
+  .map(d => d.id === 26 || d.id === 29 ? { ...d, c: WHITE, r: 1.9, o: 1 } : d);
+// StockTracker: 64 days of made-up prices. The two hollow dots are when you bought and sold.
+const PRICE = [30, 33, 31, 36, 40, 37, 34, 29, 25, 28, 24, 22, 27, 31, 30, 35, 39, 43, 41, 46, 44, 49, 55, 52, 48, 53, 58, 56, 61, 67, 64, 60, 63, 69, 74, 71, 68, 73, 79, 77, 72, 66, 69, 75, 80, 84, 81, 86, 90, 87, 83, 88, 85, 79, 82, 87, 92, 89, 94, 91, 95, 93, 97, 96];
+let bought = 11, sold = 48, drag = null;
+const height = v => .9 - (v - 20) / 80 * .8;
+const bars = () => PRICE.map((v, i) => i === bought || i === sold ? dot(i / 63, height(v), WHITE, 1.35, 1, i) : dot(i / 63, height(v), INK, i > bought && i < sold ? .55 : .32, 0, i));
+const letter = () => [...along([[0, .18], [1, .18], [1, .84], [0, .84], [0, .18]], 44, true), ...along([[.07, .245], [.5, .57], [.93, .245]], 20)];
+
+// ---- Monolith: + − × ÷ on exact fractions, answered in dots ----
+const FONT = { 0: '111101101101111', 1: '010110010010111', 2: '111001111100111', 3: '111001111001111', 4: '101101111001001', 5: '111100111001111', 6: '111100111101111', 7: '111001001010010', 8: '111101111101111', 9: '111101111001111', '-': '000000111000000', '.': '00001', e: '000111111100111' };
+const gcd = (a, b) => b ? gcd(b, a % b) : a < 0n ? -a : a;
+function frac(n, d) { if (d === 0n) throw 'Can’t divide by zero'; const g = gcd(n, d) || 1n; return d < 0n ? [-n / g, -d / g] : [n / g, d / g]; }
+function work(s) {
+  let i = 0; const bad = 'Check the sum';
+  const atom = () => {
+    if (s[i] === '-') { i++; const v = atom(); return [-v[0], v[1]]; }
+    if (s[i] === '(') { i++; const v = sum(); if (s[i++] !== ')') throw bad; return v; }
+    const m = /^(?=\.?\d)(\d*)(?:\.(\d*))?/.exec(s.slice(i)); if (!m) throw bad;
+    i += m[0].length; return frac(BigInt((m[1] || '0') + (m[2] || '')), 10n ** BigInt((m[2] || '').length));
+  };
+  const mul = () => { let v = atom(); while (s[i] === '*' || s[i] === '/') { const o = s[i++], w = atom(); v = o === '*' ? frac(v[0] * w[0], v[1] * w[1]) : frac(v[0] * w[1], v[1] * w[0]); } return v; };
+  const sum = () => { let v = mul(); while (s[i] === '+' || s[i] === '-') { const o = s[i++], w = mul(); v = frac(v[0] * w[1] + (o === '+' ? 1n : -1n) * w[0] * v[1], v[1] * w[1]); } return v; };
+  const v = sum(); if (i !== s.length) throw bad; return v;
+}
+function spell(top, low) { // a number in 64 dots, or null if it needs more
+  const word = (w, y) => { let x = 0; const out = []; for (const ch of w) { const f = FONT[ch], n = f.length / 5; for (let i = 0; i < f.length; i++) if (f[i] === '1') out.push([x + i % n, y + Math.floor(i / n)]); x += n + 1; } return [out, x - 1]; };
+  const [a, aw] = word(top, 0), [b, bw] = low ? word(low, 8) : [[], 0], w = Math.max(aw, bw) + (low ? 2 : 0), h = low ? 13 : 5;
+  const cells = [...a.map(([x, y]) => [x + (w - aw) / 2, y]), ...b.map(([x, y]) => [x + (w - bw) / 2, y])];
+  if (low) for (let x = 0; x < w; x++) cells.push([x, 6]);
+  if (cells.length > N) return null;
+  const u = Math.min(1 / 7, 1 / Math.max(w, h)); // spare dots tuck in behind the others
+  return range(N).map(i => { const [x, y] = cells[i % cells.length]; return dot(.5 + (x - (w - 1) / 2) * u, .5 + (y - (h - 1) / 2) * u, INK, 14.6 * u); });
+}
+const same = (t, n, d) => { if (/e/.test(t)) return false; const [a, b] = work(t); return a === n && b === d; };
+const short = v => Math.abs(v) >= 1e6 || (v && Math.abs(v) < 1e-3) ? v.toExponential(1).replace('e+', 'e').replace('.0', '') : String(+v.toPrecision(4));
+
+// ---- ElectionTracker: 64 dots share 650 seats. Chosen parties gather on the left; pass the middle line and they have a majority ----
+const COLOUR = { Green: '#4FA65B', Labour: '#D9364C', SNP: '#E9C531', 'Plaid Cymru': '#2F7F6B', 'Lib Dem': '#F0982D', Others: '#9A9DA3', Conservative: '#2C7FD0', Reform: '#29B3C4' };
+const NEED = 326, rgb = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
+let party = null; // the one being pointed at
+const chosen = new Set();
+const HOUSE = [[.24, 10], [.325, 14], [.41, 18], [.5, 22]].flatMap(([r, n]) => range(n).map(k => [k / (n - 1), r])).sort((a, b) => a[0] - b[0] || a[1] - b[1]);
+function house() {
+  const names = Object.keys(COLOUR), q = names.map(n => data.seats[n] / 650 * N), k = q.map(Math.floor);
+  names.map((_, i) => i).sort((a, b) => (q[b] - k[b]) - (q[a] - k[a])).slice(0, N - k.reduce((a, b) => a + b)).forEach(i => k[i]++);
+  const order = [...names.filter(n => chosen.has(n)), ...names.filter(n => !chosen.has(n))];
+  const who = order.flatMap(n => range(k[names.indexOf(n)]).map(i => [n, i]));
+  return HOUSE.map(([t, r], i) => {
+    const [n, nth] = who[i], lit = chosen.has(n) || party === n, fade = lit || !(party || chosen.size) ? 0 : chosen.size ? .72 : .82;
+    return { ...dot(.5 - r * 1.12 * Math.cos(Math.PI * t), .8 - r * 1.12 * Math.sin(Math.PI * t), rgb(COLOUR[n]).map(v => mix(v, 238, fade)), party === n ? 1.3 : 1.15, 0, n + nth), who: n };
+  });
+}
+
+// ---- Blog: one dot per post, oldest first, so the next post fills the next dot ----
+let post = data.posts.length - 1;
+const blog = () => square((x, y, i) => i < data.posts.length ? on(i === post ? 2.1 : 1.3) : off(.6));
+
+// ---- Typing: a 64-key board ----
+const CODES = ['Backquote Digit1 Digit2 Digit3 Digit4 Digit5 Digit6 Digit7 Digit8 Digit9 Digit0 Minus Equal Backspace', 'Tab KeyQ KeyW KeyE KeyR KeyT KeyY KeyU KeyI KeyO KeyP BracketLeft BracketRight Backslash', 'CapsLock KeyA KeyS KeyD KeyF KeyG KeyH KeyJ KeyK KeyL Semicolon Quote Enter', 'ShiftLeft KeyZ KeyX KeyC KeyV KeyB KeyN KeyM Comma Period Slash ShiftRight', 'ControlLeft Fn MetaLeft AltLeft Space AltRight ContextMenu ControlRight ArrowLeft ArrowDown ArrowRight'].map(r => r.split(' '));
+const keys = () => CODES.flatMap((r, j) => r.map((k, i) => dot((i + (14 - r.length) / 2) / 13, .24 + j * .125, KEY, 1.15, 0, k, /^Key/.test(k) ? k[3] : '')));
+
+// ---- Chess: mate in one. id = square, 0 is a8 ----
+const sq = s => 'abcdefgh'.indexOf(s[0]) + (8 - s[1]) * 8;
+const START = { g1: 'K', e1: 'R', f2: 'P', g2: 'P', h2: 'P', g8: 'k', f7: 'p', g7: 'p', h7: 'p', b2: 'r' };
+let men = {}, picked = null, solved = false;
+const setMen = () => { men = {}; for (const s in START) men[sq(s)] = START[s]; picked = null; solved = false; };
+const isWhite = p => p && p === p.toUpperCase();
+function moves(i) {
+  const p = men[i], x = i % 8, y = i >> 3, out = [], add = (a, b) => { if (a < 0 || b < 0 || a > 7 || b > 7) return false; const t = b * 8 + a; if (!isWhite(men[t])) out.push(t); return !men[t]; };
+  if (p === 'R') for (const [a, b] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) for (let k = 1; add(x + a * k, y + b * k); k++);
+  if (p === 'K') for (const a of [-1, 0, 1]) for (const b of [-1, 0, 1]) if (a || b) add(x + a, y + b);
+  if (p === 'P') { if (!men[i - 8]) { out.push(i - 8); if (y === 6 && !men[i - 16]) out.push(i - 16); } }
+  return out;
+}
+const chess = () => { const can = picked === null ? [] : moves(picked); return square((x, y, i) => { const p = men[i]; return p ? { ...dot(0, 0, isWhite(p) ? WHITE : INK, i === picked ? 2.5 : 2.1, isWhite(p) ? 1 : 0), t: p.toUpperCase() } : can.includes(i) ? dot(0, 0, KEY, 1.05) : off(.55); }); };
+
+// ---- Finale: the knight's tour ----
+const JUMPS = [[1, 2], [2, 1], [2, -1], [1, -2], [-1, -2], [-2, -1], [-2, 1], [-1, 2]];
+const near = range(N).map(i => JUMPS.map(([x, y]) => [i % 8 + x, (i >> 3) + y]).filter(([x, y]) => x >= 0 && y >= 0 && x < 8 && y < 8).map(([x, y]) => y * 8 + x));
+let path = [sq('b1')], solving = 0;
+const tour = () => { const here = path[path.length - 1]; return square((x, y, i) => i === here ? on(2.2) : path.includes(i) ? on(1.25) : near[here].includes(i) ? dot(0, 0, WHITE, 1.5, 1) : off(.7)); };
+function finish(from) { // Warnsdorff's rule: go where there are fewest ways out, and back up if that fails
+  const seen = new Set(from), p = [...from]; let tries = 0;
+  const open = s => near[s].filter(t => !seen.has(t)), edge = s => Math.abs(s % 8 - 3.5) + Math.abs((s >> 3) - 3.5);
+  const step = () => {
+    if (p.length === N) return true; if (++tries > 60000) return false;
+    for (const [s] of open(p[p.length - 1]).map(s => [s, open(s).length]).sort((a, b) => a[1] - b[1] || edge(b[0]) - edge(a[0]))) { seen.add(s); p.push(s); if (step()) return true; p.pop(); seen.delete(s); }
+    return false;
+  };
+  return step() ? p : null;
+}
+
+// ---- Stops. "want" is where each dot should be, "now" is where it is ----
+setMen();
+const MAKE = [initials, () => spell('5', '6'), house, bars, robot, blog, keys, chess, letter, tour];
+const S = { start: 0, sum: 1, vote: 2, bars: 3, bot: 4, blog: 5, type: 6, chess: 7, post: 8, tour: 9 }, LAST = MAKE.length - 1;
+function match(a, b) { // pair dots up so none travels further than it needs to
+  const d = (p, q) => (p.x - q.x) ** 2 + (p.y - q.y) ** 2; b = [...b];
+  for (let pass = 0, moved = true; moved && pass < 14; pass++) { moved = false; for (let i = 0; i < N; i++) for (let j = i + 1; j < N; j++) if (d(a[i], b[j]) + d(a[j], b[i]) < d(a[i], b[i]) + d(a[j], b[j]) - 1e-9) { [b[i], b[j]] = [b[j], b[i]]; moved = true; } }
+  return b;
+}
+const want = [];
+MAKE.forEach((f, i) => { want[i] = i ? match(want[i - 1], f()) : f(); });
+const nowAt = want.map(f => f.map(d => ({ ...d, c: [...d.c] })));
+function redraw(i, list = MAKE[i]()) {
+  const by = new Map(list.map(d => [d.id, d]));
+  if (want[i].every(d => d.id !== null && by.has(d.id))) want[i] = want[i].map(d => by.get(d.id));
+  else want[i] = match(nowAt[i], list);
+}
+
+// ---- Captions ----
+const CAPS = ['', '', '', '', '', '', '', '', '', ''];
+$('#caps').innerHTML = CAPS.map(() => '<p></p>').join('');
+const caps = [...document.querySelectorAll('#caps p')], say = (i, t) => { if (caps[i].textContent !== t) caps[i].textContent = t; };
+CAPS.forEach((c, i) => say(i, c));
+const touch = matchMedia('(hover: none)').matches;
+say(S.start, touch ? 'Swipe up' : 'Scroll down');
+say(S.sum, '≈ 0.8333');
+const idleKeys = 'Demo at 167 wpm';
+say(S.type, idleKeys);
+const chessHelp = 'White is hollow, Black is solid';
+say(S.chess, chessHelp);
+function sayVote() {
+  const seats = data.seats, team = Object.keys(COLOUR).filter(n => chosen.has(n)), sum = team.reduce((t, n) => t + seats[n], 0);
+  const most = Object.keys(COLOUR).reduce((a, b) => seats[b] > seats[a] ? b : a);
+  if (party && !chosen.has(party)) say(S.vote, `${party}: ${seats[party]} seats, ${data.shares[party].toFixed(1)}% of votes`);
+  else if (team.length) say(S.vote, `${team.join(' + ')}: ${sum} seats\n${sum >= NEED ? `Majority of ${sum * 2 - 650}` : `${NEED - sum} short of a majority`}`);
+  else say(S.vote, seats[most] >= NEED ? `${most} majority: ${seats[most]} seats` : `No majority. ${most} largest: ${seats[most]} seats`);
+  $('#clear').style.visibility = team.length ? 'visible' : '';
+  document.querySelectorAll('#parties button').forEach(b => b.setAttribute('aria-pressed', chosen.has(b.textContent)));
+  redraw(S.vote);
+}
+const choose = n => { chosen.has(n) ? chosen.delete(n) : chosen.add(n); party = null; sayVote(); };
+$('#parties').innerHTML = Object.keys(COLOUR).map(n => `<button type="button">${n}</button>`).join('');
+$('#parties').addEventListener('click', e => { if (e.target.matches('button')) choose(e.target.textContent); });
+$('#parties').addEventListener('focusin', e => { party = e.target.textContent; sayVote(); }); // Tab lights a party up, Enter picks it
+$('#parties').addEventListener('focusout', () => { party = null; sayVote(); });
+$('#clear').addEventListener('click', () => { chosen.clear(); party = null; sayVote(); });
+function sayTrade() {
+  const a = PRICE[bought], b = PRICE[sold], pc = Math.round((b / a - 1) * 100);
+  say(S.bars, `Bought £${a}, sold £${b}: ${pc > 0 ? '+' : pc < 0 ? '−' : ''}${Math.abs(pc)}%\nExample prices`); redraw(S.bars);
+}
+function sayPost() {
+  const [t, topic, date, id] = data.posts[post];
+  $('#ptitle').textContent = t; $('#pmeta').textContent = `${topic}, ${date}`; $('#plink').href = /^https/.test(id) ? id : 'https://medium.com/@derekyuan10000/' + id;
+  say(S.blog, `Post ${post + 1} of ${data.posts.length}`); redraw(S.blog);
+}
+function sayRating(live) { $('#blitz').textContent = data.lichess.blitz; $('#rapid').textContent = data.lichess.rapid; $('#fresh').textContent = live ? '' : `Checked ${data.date}.`; }
+function sayTour(msg) {
+  const n = path.length, here = path[n - 1], stuck = n < N && !near[here].some(s => !path.includes(s));
+  say(S.tour, msg || (stuck ? `${n}/64, no moves left` : `${n}/64`));
+  $('#solve').textContent = solving ? 'Stop' : 'Solve it'; $('#solve').disabled = n === N; $('#undo').disabled = solving || n < 2; $('#again').disabled = solving || n < 2;
+  redraw(S.tour);
+}
+sayVote(); sayTrade(); sayPost(); sayRating(false); sayTour();
+
+// ---- Live data ----
+const PARTY = { 'green-party': 'Green', labour: 'Labour', snp: 'SNP', 'plaid-cymru': 'Plaid Cymru', 'liberal-democrats': 'Lib Dem', others: 'Others', conservative: 'Conservative', 'reform-uk': 'Reform' };
+async function get(url) { const r = await fetch(url, { signal: AbortSignal.timeout(8000) }); if (!r.ok) throw r.status; return r.json(); }
+function refresh() {
+  get(LIVE.chess).then(({ perfs }) => { data.lichess = { blitz: perfs.blitz.rating, rapid: perfs.rapid.rating }; sayRating(true); }).catch(() => {});
+  get(LIVE.polls).then(({ shares, seats }) => {
+    const pick = o => Object.fromEntries(Object.entries(PARTY).map(([id, name]) => [name, +o[id] || 0])), s = pick(seats), v = pick(shares);
+    if (Object.values(s).reduce((a, b) => a + b) !== 650) return; // a party we don't know about: leave the snapshot alone
+    data.seats = s; data.shares = v; sayVote();
+  }).catch(() => {});
+  get(LIVE.posts).then(({ posts }) => {
+    const list = posts.filter(p => p.title && /^https:\/\//.test(p.url)).sort((a, b) => a.date < b.date ? -1 : 1).slice(-N);
+    if (!list.length) return;
+    data.posts = list.map(p => [p.title, p.topic, new Date(p.date + 'T12:00').toLocaleDateString('en-GB', { day: 'numeric', month: 'long' }), p.url]);
+    post = list.length - 1; sayPost();
+  }).catch(() => {});
+}
+refresh();
+
+// ---- Controls ----
+// The sum is typed into a plain hidden input and drawn as you'd write it, with real fractions and a cursor.
+const expr = $('#expr'), ink = $('#ink');
+// "1/2" ends in two places: under the line, or past the whole fraction. outAt marks the second one.
+let outAt = -1, bars_ = [], before = expr.value;
+const isOut = () => outAt >= 0 && expr.selectionStart === outAt && expr.selectionEnd === outAt;
+const closes = i => bars_.some(b => b.end === i && b.end > b.bar + 1);
+function drawSum() {
+  const s = expr.value, from = expr.selectionStart, to = expr.selectionEnd, past = isOut(); let i = 0; bars_ = [];
+  const el = (c, kids = []) => { const e = document.createElement('span'); e.className = c; e.append(...kids); return e; };
+  const glyph = () => { const c = s[i], e = el(/[+*\-]/.test(c) && i && !/[+*\/\-(]/.test(s[i - 1]) ? 'o' : ''); e.textContent = { '*': '×', '-': '−' }[c] || c; e.dataset.i = i; if (i >= from && i < to) e.classList.add('sel'); i++; return e; };
+  const caret = (out, low) => { if (low && past) return; if (from === to && i === from && !ink.dataset.done) { ink.dataset.done = 1; out.push(el('c')); } };
+  const atom = low => { // a number or a bracket
+    const out = []; caret(out, low);
+    if (s[i] === '-') { out.push(glyph()); caret(out, low); }
+    if (s[i] === '(') { out.push(glyph(), ...line()); if (s[i] === ')') out.push(glyph()); caret(out, low); }
+    else while (i < s.length && /[\d.]/.test(s[i])) { out.push(glyph()); caret(out, low); }
+    return out;
+  };
+  const line = () => {
+    const out = [];
+    while (i < s.length && s[i] !== ')') {
+      const start = i; let a = atom();
+      while (s[i] === '/') { const bar = i++, low = atom(true); bars_.push({ start, bar, end: i }); if (!low.some(e => e.dataset.i)) low.push(el('hole')); if (!a.some(e => e.dataset.i || e.className === 'q')) a.push(el('hole')); a = [el('q', [el('', a), el('', low)])]; a[0].dataset.end = i; if (past) caret(a); }
+      out.push(...a);
+      if (i < s.length && s[i] !== ')') out.push(glyph()); else if (i === start) break;
+      caret(out);
+    }
+    return out;
+  };
+  delete ink.dataset.done;
+  const all = []; while (i < s.length) { all.push(...line()); if (s[i] === ')') all.push(glyph()); } caret(all);
+  ink.replaceChildren(...all);
+  // Shrink a long sum to fit, then keep the cursor in view.
+  const room = $('#math').clientWidth, tall = $('#math').clientHeight - 16; ink.style.fontSize = ''; const w = ink.scrollWidth, h = Math.max(1, ...[...ink.children].map(e => e.offsetHeight)), k = Math.min(1, room / w, tall / h); if (k < 1) ink.style.fontSize = Math.max(13, 26 * k) + 'px';
+  const c = ink.querySelector('.c'), x = c ? c.getBoundingClientRect().left - ink.getBoundingClientRect().left : 0; ink.style.transform = x > room - 6 ? `translateX(${room - 6 - x}px)` : '';
+}
+expr.addEventListener('input', () => { // keep only what the calculator understands
+  const p = outAt; outAt = -1;
+  if (p >= 0 && expr.selectionStart > p && expr.value.length > before.length && /[\d.(]/.test(expr.value[p])) { // a number straight after a fraction means times
+    const at = expr.selectionStart + 1; expr.value = expr.value.slice(0, p) + '*' + expr.value.slice(p); expr.setSelectionRange(at, at);
+  }
+  const at = expr.selectionStart, tidy = t => t.replace(/[×xX·]/g, '*').replace(/[÷]/g, '/').replace(/[−–]/g, '-').replace(/[^\d.+\-*/()]/g, ''), head = tidy(expr.value.slice(0, at)).length, all = tidy(expr.value);
+  if (all !== expr.value) { expr.value = all; expr.setSelectionRange(head, head); }
+  before = expr.value; drawSum();
+});
+expr.addEventListener('keydown', e => {
+  if (e.shiftKey || e.ctrlKey || e.metaKey || e.altKey) return;
+  const i = expr.selectionStart, one = i === expr.selectionEnd, move = (to, out) => { e.preventDefault(); e.stopPropagation(); outAt = out ? to : -1; expr.setSelectionRange(to, to); drawSum(); };
+  if (e.key === 'ArrowRight' && one) { if (closes(i) && (!isOut() || i === expr.value.length)) move(i, true); else outAt = -1; }
+  else if (e.key === 'ArrowLeft' && one) { if (isOut()) move(i, false); else outAt = closes(i - 1) ? i - 1 : -1; }
+  else if (e.key === 'End') move(expr.value.length, closes(expr.value.length));
+  else if (e.key === 'ArrowUp' || e.key === 'ArrowDown') { // hop between top and bottom
+    const up = e.key === 'ArrowUp', b = isOut() ? null : bars_.filter(b => up ? i > b.bar && i <= b.end : i >= b.start && i <= b.bar).sort((a, c) => (a.end - a.start) - (c.end - c.start))[0];
+    if (b) move(up ? b.bar : b.end, false);
+  }
+});
+document.addEventListener('selectionchange', () => { if (document.activeElement === expr) drawSum(); });
+for (const n of ['keyup', 'focus', 'select']) expr.addEventListener(n, drawSum);
+$('#math').addEventListener('pointerdown', e => { // tap a digit to put the cursor beside it
+  e.preventDefault(); let best = expr.value.length, far = 1e9, out = false;
+  ink.querySelectorAll('[data-i]').forEach(g => { const b = g.getBoundingClientRect(); for (const [x, at] of [[b.left, +g.dataset.i], [b.right, +g.dataset.i + 1]]) { const d = Math.hypot(x - e.clientX, ((b.top + b.bottom) / 2 - e.clientY) * 1.5); if (d < far) { far = d; best = at; } } });
+  ink.querySelectorAll('.q').forEach(q => { const b = q.getBoundingClientRect(), d = Math.abs(b.right + 4 - e.clientX); if (e.clientX > b.right - 1 && d < far && closes(+q.dataset.end)) { far = d; best = +q.dataset.end; out = true; } });
+  expr.focus({ preventScroll: true }); expr.setSelectionRange(best, best); outAt = out ? best : -1; drawSum();
+});
+$('#math').addEventListener('click', () => expr.focus({ preventScroll: true }));
+$('#sum').addEventListener('submit', e => {
+  e.preventDefault();
+  try {
+    if (!expr.value) throw 'Type a sum';
+    const [n, d] = work(expr.value), top = String(n), low = d === 1n ? '' : String(d), near = short(Number(n) / Number(d)), exact = spell(top, low);
+    redraw(S.sum, exact || spell(near)); // too long for 64 dots: show it rounded and put the exact answer underneath
+    say(S.sum, exact ? (low ? (same(near, n, d) ? '= ' : '≈ ') + near.replace('-', '−') : '') : '= ' + (top + (low && '/' + low)).replace('-', '−'));
+  } catch (m) { say(S.sum, typeof m === 'string' ? m : 'Check the sum'); }
+});
+$('#show').addEventListener('click', () => { if (solved) { setMen(); $('#show').textContent = 'Show me'; say(S.chess, chessHelp); redraw(S.chess); } else mate(); });
+function mate() { delete men[sq('e1')]; men[sq('e8')] = 'R'; picked = null; solved = true; $('#show').textContent = 'Reset'; say(S.chess, 'Re8 mate'); redraw(S.chess); }
+$('#undo').addEventListener('click', () => { path.pop(); sayTour(); });
+$('#again').addEventListener('click', () => { path = [path[0]]; sayTour(); });
+$('#solve').addEventListener('click', () => {
+  if (solving) { clearInterval(solving); solving = 0; return sayTour(); }
+  const full = finish(path);
+  if (!full) return sayTour(`${path.length}/64, can’t be finished from here`);
+  solving = setInterval(() => { path = full.slice(0, path.length + 1); if (path.length === N) { clearInterval(solving); solving = 0; } sayTour(); }, 70);
+  sayTour();
+});
+
+// Typing test: 15 seconds, only correct letters count.
+const LINES = ['the rook slides down the open file and the king has nowhere left to run because his own pawns are standing in the way', 'a good server does its job so quietly that nobody ever thinks about it until the night it stops answering', 'polls move a little every week but it takes a real shift in the country to move the seats as well'];
+let lineNo = 0, typed = 0, began = 0, over = true, pressed = new Map();
+const tin = $('#tin');
+const showLine = () => { const s = LINES[lineNo], e = $('#line'), from = Math.max(0, s.lastIndexOf(' ', Math.max(0, typed - 26)) + 1), b = document.createElement('b'), u = document.createElement('u'); b.textContent = s.slice(from, typed); u.textContent = s[typed] || ''; e.replaceChildren(b, u, s.slice(typed + 1, s.indexOf(' ', from + 70) < 0 ? s.length : s.indexOf(' ', from + 70))); };
+showLine();
+const wpm = t => Math.round(typed / 5 / (t / 60000));
+function endTest() { over = true; const w = wpm(15000); say(S.type, `${w} wpm (mine: 167)`); began = performance.now(); }
+function hit(ch) {
+  const now = performance.now();
+  if (over) { if (began && now - began < 1200) return; typed = 0; lineNo = began ? (lineNo + 1) % LINES.length : 0; over = false; began = now; }
+  if (ch.toLowerCase() === LINES[lineNo][typed]) typed++;
+  if (typed >= LINES[lineNo].length) { const w = Math.round(typed / 5 / ((now - began) / 60000)); over = true; say(S.type, `${w} wpm (mine: 167)`); began = now; }
+  showLine();
+}
+tin.addEventListener('input', e => { for (const ch of e.data || '') { hit(ch); const k = ch === ' ' ? 'Space' : 'Key' + ch.toUpperCase(); if (!pressed.has(k)) pressed.set(k, 1); } tin.value = ''; });
+addEventListener('keydown', e => { // light the key you press, and start the test without a click
+  if (stop !== S.type || e.ctrlKey || e.metaKey || e.altKey) return;
+  pressed.set(e.code, 1);
+  if (/^[a-z]$/i.test(e.key) && document.activeElement !== tin) tin.focus({ preventScroll: true });
+}, true);
+
+// ---- Pointer: one invisible pad sits over the picture ----
+const pad_ = $('#pad'), mouse = { x: 9, y: 9, px: 0, py: 0 };
+addEventListener('pointermove', e => { mouse.px = e.clientX; mouse.py = e.clientY; });
+addEventListener('pointerdown', e => { mouse.px = e.clientX; mouse.py = e.clientY; });
+const under = i => { let best = null, far = .1; for (const d of nowAt[i]) { const r = Math.hypot(d.x - mouse.x, d.y - mouse.y); if (r < far) { far = r; best = d; } } return best; };
+const aimAt = e => { mouse.px = e.clientX; mouse.py = e.clientY; mouse.x = (mouse.px - figX(stop)) / size + .5; mouse.y = (mouse.py - figY) / size + .5; };
+const grip = () => { const far = i => Math.hypot(i / 63 - mouse.x, height(PRICE[i]) - mouse.y), a = far(bought), b = far(sold); return Math.min(a, b) > (touch ? .14 : .08) ? null : a < b ? 'buy' : 'sell'; };
+pad_.addEventListener('pointerdown', e => { aimAt(e); if (stop === S.bars && (drag = grip())) pad_.setPointerCapture(e.pointerId); });
+for (const n of ['pointerup', 'pointercancel']) pad_.addEventListener(n, () => { drag = null; });
+pad_.addEventListener('pointermove', e => {
+  aimAt(e); const d = under(stop); let hot = false;
+  if (stop === S.bars) {
+    if (drag) { const i = Math.round(clamp(mouse.x) * 63), old = drag === 'buy' ? bought : sold; if (drag === 'buy') bought = Math.min(i, sold - 1); else sold = Math.max(i, bought + 1); if ((drag === 'buy' ? bought : sold) !== old) sayTrade(); }
+    hot = drag || grip();
+  }
+  if (stop === S.vote) { const w = d ? want[S.vote][nowAt[S.vote].indexOf(d)].who : null; hot = !!w; if (w !== party && e.pointerType === 'mouse') { party = w; sayVote(); } }
+  if (stop === S.blog) { hot = d && d.id < data.posts.length; if (hot && d.id !== post) { post = d.id; sayPost(); } }
+  if (stop === S.chess) hot = d && !solved && (isWhite(men[d.id]) || (picked !== null && moves(picked).includes(d.id)));
+  if (stop === S.tour) hot = d && !solving && near[path[path.length - 1]].includes(d.id) && !path.includes(d.id);
+  pad_.classList.toggle('on', !!hot); pad_.classList.toggle('grab', !!hot && stop === S.bars);
+});
+pad_.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse' && party) { party = null; sayVote(); } });
+pad_.addEventListener('click', e => {
+  aimAt(e); const d = under(stop);
+  if (stop === S.vote && d) choose(want[S.vote][nowAt[S.vote].indexOf(d)].who);
+  if (stop === S.type) tin.focus({ preventScroll: true });
+  if (!d) return;
+  if (stop === S.blog && d.id < data.posts.length) { post = d.id; sayPost(); }
+  if (stop === S.chess && !solved) {
+    if (isWhite(men[d.id])) { picked = picked === d.id ? null : d.id; say(S.chess, chessHelp); }
+    else if (picked !== null && moves(picked).includes(d.id)) { if (men[picked] === 'R' && d.id === sq('e8')) return mate(); picked = null; say(S.chess, 'Not mate'); }
+    redraw(S.chess);
+  }
+  if (stop === S.tour && !solving && near[path[path.length - 1]].includes(d.id) && !path.includes(d.id)) { path.push(d.id); sayTour(); }
+});
+
+// ---- Layout ----
+const cv = $('#dots'), g = cv.getContext('2d'), texts = [...document.querySelectorAll('.t')];
+let W, H, wide, dy, pad, anchor, xs, size, figY;
+function layout() {
+  W = document.documentElement.clientWidth; H = innerHeight; wide = W >= 860;
+  dy = wide ? Math.min(Math.max(560, H * .95), W * .6) : Math.max(540, H * .9);
+  anchor = wide ? H * .52 : H * .74;
+  pad = Math.max(0, anchor - dy / 2);
+  xs = wide ? [W / 2 - dy / 4, W / 2 + dy / 4] : [24, 40];
+  size = wide ? Math.min(430, H * .54, W * .34) : Math.min(W * .66, H * .33);
+  figY = wide ? anchor - 14 : 64 + (H * .74 - 64 - 90) * .43;
+  const css = document.documentElement.style, edge = Math.max(Math.min(56, Math.max(20, W * .04)), xs[0] - 56 - 370);
+  css.setProperty('--dy', dy + 'px'); css.setProperty('--pad', pad + 'px'); css.setProperty('--l', edge + 'px'); css.setProperty('--w', (xs[0] - 46 - edge) + 'px');
+  const k = Math.min(2, devicePixelRatio || 1);
+  cv.width = W * k; cv.height = H * k; g.setTransform(k, 0, 0, k, 0, 0);
+  caps.forEach((c, i) => { c.style.left = figX(i) + 'px'; c.style.top = figY + size * (i === S.type ? .32 : i === S.vote ? .38 : .5) + (wide ? 34 : 24) + 'px'; });
+}
+const figX = i => !wide ? W / 2 : i % 2 ? W * .27 : W * .73;
+
+// ---- Draw: everything is a function of position ----
+// Behind everything: a loose grid with two slow swells rolling through it, out of step so it never visibly repeats.
+const TIDE = 1;   // speed of the swell; 0 stops it
+const DEPTH = .4; // how much of the page's movement the background shares, which makes it sit further back
+let sea = 0;
+function tide(p) {
+  const gap = wide ? 62 : 46, top = ((-p * dy * DEPTH) % gap + gap) % gap - gap, row0 = Math.round((p * dy * DEPTH + top) / gap);
+  const k = Math.floor(p), fx = mix(figX(k), figX(Math.min(LAST, k + 1)), ease(p - k)), t = still.matches ? 0 : sea * TIDE;
+  for (let j = 0, y = top; y < H + gap; y += gap, j++) for (let i = 0, x = (W % gap) / 2; x < W + gap; x += gap, i++) {
+    const wy = (row0 + j) * gap; // fixed to the grid, so the swell doesn't jump as rows recycle
+    const a = Math.sin(x * .0058 + wy * .0036 - t * .5), b = Math.sin(x * -.0031 + wy * .0067 + t * .33), h = (a + b + 2) / 4;
+    let clear = clamp((Math.hypot(x - fx, y - figY) / size - .55) / .35); // stay out of the picture's way
+    for (const n of [k, k + 1]) { // and away from the words, which move with the page
+      const l = wide ? (n % 2 ? xs[1] + 30 : 0) : 60, r = wide ? (n % 2 ? W : xs[0] - 30) : W, m = Math.max(l - x, x - r, Math.abs(y - anchor - (n - p) * dy) - (wide ? 130 : 120));
+      clear *= clamp(m / 60);
+    }
+    if (clear < .02) continue;
+    g.globalAlpha = clear * (.35 + .65 * h);
+    g.beginPath(); g.arc(x + b * 7, y + a * 7, .9 + h * h * (wide ? 3.4 : 2.4), 0, 7); g.fillStyle = '#d3d6db'; g.fill();
+  }
+  g.globalAlpha = 1;
+}
+let shown = null, nextKey = 0, last = 0, lean = 0;
+function route(p) {
+  const y = i => anchor + (i - p) * dy, x = i => xs[((i % 2) + 2) % 2], k = Math.floor(p), here = mix(x(k), x(k + 1), p - k);
+  tide(p);
+  g.lineJoin = 'round';
+  g.beginPath(); g.moveTo(here, anchor); for (let i = k + 1; i <= Math.min(LAST, k + 3); i++) g.lineTo(x(i), y(i)); g.strokeStyle = '#c9ccd2'; g.lineWidth = 2; g.stroke();
+  g.beginPath(); g.moveTo(here, anchor); for (let i = k; i >= Math.max(0, k - 3); i--) g.lineTo(x(i), y(i)); g.strokeStyle = '#1c1d20'; g.lineWidth = 3.5; g.stroke();
+  g.lineWidth = 2.5;
+  for (let i = Math.max(0, k - 2); i <= Math.min(LAST, k + 3); i++) { g.beginPath(); g.arc(x(i), y(i), wide ? 9 : 7, 0, 7); g.fillStyle = i <= p + .01 ? '#1c1d20' : '#fff'; g.fill(); g.stroke(); }
+  // The marker is one more dot. It stretches along the line as it speeds up.
+  lean = mix(lean, Math.min(1, Math.abs(vel) * .3), .25);
+  const R = wide ? 17 : 13;
+  g.beginPath(); g.ellipse(here, anchor, R * (1 + lean * .9), R * (1 - lean * .3), Math.atan2(dy, x(k + 1) - x(k)), 0, 7); g.fillStyle = '#1c1d20'; g.fill();
+}
+let shownStop = -1;
+function draw(now) {
+  const dt = Math.min(50, now - last); last = now; sea += dt / 1000;
+  drive(now, dt);
+  const p = Math.max(0, Math.min(LAST, live ? pos : fromScroll())), near_ = Math.round(p), calm = Math.abs(p - near_) < .06;
+  g.clearRect(0, 0, W, H); route(p);
+  if (near_ !== shownStop) { shownStop = near_; [...$('#stops').children].forEach((b, i) => i === near_ ? b.setAttribute('aria-current', 'true') : b.removeAttribute('aria-current')); if (near_ !== S.type) tin.blur(); }
+  texts.forEach((t, i) => {
+    const far = Math.abs(p - i); if (far > 1.2 && t.style.visibility === 'hidden') return;
+    const o = ease(clamp(1 - (far - .06) / (wide ? .5 : .32)));
+    t.style.opacity = o; t.style.visibility = o ? '' : 'hidden'; t.style.transform = `translateY(-50%) scale(${mix(.94, 1, o)})`;
+  });
+  pad_.style.display = calm ? '' : 'none';
+  if (calm) { const m = size * .12; pad_.style.cssText = `left:${figX(near_) - size / 2 - m}px;top:${figY - size / 2 - m}px;width:${size + 2 * m}px;height:${size + 2 * m}px`; }
+
+  shown = shown === null || still.matches ? p : shown + (p - shown) * (1 - Math.exp(-dt / 55));
+  if (Math.abs(p - shown) < .0004) shown = p;
+  const q = Math.min(LAST - 1, Math.floor(shown)), m = still.matches ? +(shown - q > .5) : shown - q, A = nowAt[q], B = nowAt[q + 1];
+  const chase = still.matches ? 1 : 1 - Math.exp(-dt / 120);
+  for (const i of [q, q + 1]) nowAt[i].forEach((d, n) => { const w = want[i][n]; for (const k of ['x', 'y', 'r', 'o']) d[k] += (w[k] - d[k]) * chase; for (let k = 0; k < 3; k++) d.c[k] += (w.c[k] - d.c[k]) * chase; d.id = w.id; d.t = w.t; });
+
+  // Test clock, or the idle keyboard playing at 167.
+  if (!over && now - began > 15000) endTest();
+  else if (!over) say(S.type, `${now - began < 1500 ? '–' : wpm(now - began)} wpm, ${Math.ceil((15000 - now + began) / 1000)}s`);
+  else if (!began && !still.matches && Math.abs(shown - S.type) < .1 && now > nextKey) { const r = CODES[1 + Math.floor(Math.random() * 3)]; pressed.set(r[1 + Math.floor(Math.random() * (r.length - 2))], 1); nextKey = now + 60000 / (167 * 5); }
+  for (const [k, v] of pressed) v < .03 ? pressed.delete(k) : pressed.set(k, v * Math.exp(-dt / 110));
+
+  const base = size / 7 * .2, right = figX(q + 1) >= figX(q), fx = figX(near_);
+  const mx = (mouse.px - fx) / size + .5, my = (mouse.py - figY) / size + .5, soft = calm && !still.matches && !touch && [S.start, S.post].includes(near_);
+  if (calm && near_ === S.vote) { // halfway: 326 seats
+    const top = figY + (.8 - .5 * 1.12 - .5) * size - 16, end = figY + (.8 - .24 * 1.12 - .5) * size + 14;
+    g.globalAlpha = clamp(1 - Math.abs(shown - S.vote) / .05); g.beginPath(); g.moveTo(fx, top); g.lineTo(fx, end); g.setLineDash([2, 6]); g.lineCap = 'round'; g.strokeStyle = '#767a83'; g.lineWidth = 2; g.stroke(); g.setLineDash([]); g.lineCap = 'butt';
+    g.fillStyle = '#5d6068'; g.font = `500 ${wide ? 15 : 14}px 'Hanken Grotesk',Arial,sans-serif`; g.textAlign = 'center'; g.textBaseline = 'alphabetic'; g.fillText('326 to win', fx, top - 9); g.globalAlpha = 1;
+  }
+  if (calm && near_ === S.bars) { // what you paid
+    const y = figY + (height(PRICE[bought]) - .5) * size;
+    g.beginPath(); g.moveTo(fx - size / 2, y); g.lineTo(fx + size / 2, y); g.setLineDash([2, 6]); g.lineCap = 'round';
+    g.globalAlpha = clamp(1 - Math.abs(shown - S.bars) / .05); g.strokeStyle = '#9ba0a9'; g.lineWidth = 2; g.stroke(); g.setLineDash([]); g.lineCap = 'butt'; g.globalAlpha = 1;
+  }
+  if (calm && near_ === S.tour && path.length > 1) { // the route so far
+    g.beginPath(); path.forEach((s, i) => g[i ? 'lineTo' : 'moveTo'](fx + (s % 8 / 7 - .5) * size, figY + ((s >> 3) / 7 - .5) * size));
+    g.globalAlpha = clamp(1 - Math.abs(shown - S.tour) / .05); g.strokeStyle = '#1c1d20'; g.lineWidth = 2; g.stroke(); g.globalAlpha = 1;
+  }
+  for (const top of [0, 1]) for (let i = 0; i < N; i++) { // hollow dots go on top
+    const s = A[i], e = B[i]; if (+(s.o + e.o > .5) !== top) continue;
+    const wait = (right ? 1 - s.x : s.x) * .7 + s.y * .3, t = ease(clamp((m - wait * .3) / .7)), swell = Math.sin(Math.PI * t), me = t < .5 ? s : e;
+    let x = mix(figX(q) + (s.x - .5) * size, figX(q + 1) + (e.x - .5) * size, t), y = figY + (mix(s.y, e.y, t) - .5) * size * (1 - swell * .22), r = mix(s.r, e.r, t);
+    const k = pressed.get(me.id) || 0;
+    if (soft) { const d = Math.hypot(me.x - mx, me.y - my), f = clamp(1 - d / .28); r *= 1 + f * f * .9; }
+    g.beginPath(); g.arc(x, y, base * r * (1 + k * .4), 0, 7);
+    g.fillStyle = `rgb(${[0, 1, 2].map(n => Math.round(mix(mix(s.c[n], e.c[n], t), INK[n], k)))})`; g.fill();
+    const o = mix(s.o, e.o, t);
+    if (o > .02) { g.globalAlpha = o; g.lineWidth = 2; g.strokeStyle = '#1c1d20'; g.stroke(); g.globalAlpha = 1; }
+    if (calm && near_ === S.bot && (me.id === 26 || me.id === 29)) { // pupils
+      const a = Math.atan2(mouse.py - y, mouse.px - x), l = Math.min(1, Math.hypot(mouse.py - y, mouse.px - x) / 120) * base * .85, blink = !still.matches && now % 4300 < 130 ? .15 : 1;
+      g.beginPath(); g.ellipse(x + Math.cos(a) * l, y + Math.sin(a) * l * blink, base * .85, base * .85 * blink, 0, 0, 7); g.fillStyle = '#1c1d20'; g.fill();
+    }
+    if (me.t && calm) { g.globalAlpha = clamp(1 - Math.abs(shown - near_) / .06); g.fillStyle = me.o > .5 ? '#1c1d20' : '#fff'; g.font = `600 ${Math.max(9, base * r * 1.1)}px 'Hanken Grotesk',Arial,sans-serif`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(me.t, x, y + 1); g.globalAlpha = 1; }
+  }
+  caps.forEach((c, i) => { const o = clamp(1 - (Math.abs(shown - i) - .03) / .14); c.style.opacity = o; c.style.visibility = o ? '' : 'hidden'; });
+  requestAnimationFrame(draw);
+}
+
+// ---- Scrolling: one spring, from first touch to rest ----
+// The page is always being pulled towards "aim". A small scroll moves aim a little; a real one moves it
+// to the next stop. Speed is never reset, so there is no seam between straining and travelling.
+const LIMIT = 170;  // wheel pixels needed to move on (a mouse notch is about 100)
+const GIVE = .13;   // how far the page leans before that, as a share of one stop
+const GLIDE = 4.8;  // travel speed: higher is snappier
+let stop = 0, pos = 0, vel = 0, aim = 0, rate = GLIDE, live = false, pull = 0, held = null;
+let lastPull = 0, left = 0, coasting = false, lastWheel = 0, lastSize = 0, loose = 0, wrote = 0;
+const fromScroll = () => (scrollY + anchor - pad) / dy - .5;
+const put = v => { pos = v; scrollTo({ top: (v + .5) * dy - anchor + pad, behavior: 'instant' }); wrote = scrollY; };
+const wake = () => { if (!live) { pos = fromScroll(); wrote = scrollY; vel = 0; live = true; } loose = 0; };
+function go(to) {
+  to = Math.max(0, Math.min(LAST, to));
+  wake();
+  stop = aim = to; pull = 0;
+  rate = GLIDE / (1 + .1 * Math.max(0, Math.abs(to - pos) - 1.2));
+  if (still.matches) { put(to); vel = 0; live = false; }
+}
+function tug(amount) {
+  if (Math.abs(pos - stop) > .3 && live) return; // still on the way
+  pull += amount; lastPull = performance.now();
+  const dir = Math.sign(pull), x = Math.abs(pull) / LIMIT;
+  if (stop + dir < 0 || stop + dir > LAST) { pull = 0; return; }
+  if (x >= 1) { coasting = true; left = lastPull; go(stop + dir); }
+  else if (!still.matches) { wake(); aim = stop + dir * GIVE * x * (1.6 - .6 * x); rate = 14; }
+}
+function drive(now, dt) {
+  if (live && Math.abs(scrollY - wrote) > 3) { live = false; vel = pull = 0; loose = now; } // someone grabbed the scrollbar: let them have it
+  if (live) {
+    if (pull && now - lastPull > 200) { pull = 0; aim = stop; rate = 8; }
+    for (let n = Math.ceil(dt / 4), h = dt / n / 1000; n > 0; n--) { vel += (rate * rate * (aim - pos) - 2 * rate * vel) * h; pos += vel * h; } // critically damped: no bounce
+    if (!held && !pull && Math.abs(aim - pos) < .0003 && Math.abs(vel) < .003) { put(aim); vel = 0; live = false; }
+    else put(pos);
+  } else if (loose && now - loose > 160) go(Math.round(fromScroll())); // the scrollbar or Tab key moved us: settle
+}
+addEventListener('scroll', () => { if (!live && Math.abs(fromScroll() - stop) > .02) loose = performance.now(); }, { passive: true });
+addEventListener('wheel', e => {
+  if (e.ctrlKey) return; // leave pinch zoom alone
+  e.preventDefault();
+  const now = performance.now(), d = e.deltaY * (e.deltaMode === 1 ? 33 : e.deltaMode === 2 ? H : 1), size = Math.abs(d), since = now - left;
+  // A trackpad keeps sending events after you let go. Only a pause or a fresh push counts as a new scroll.
+  if (coasting && (now - lastWheel > 170 || (since > 350 && size > lastSize * 1.6 + 8) || (since > 750 && size >= lastSize && size > 40))) coasting = false;
+  lastWheel = now; lastSize = size;
+  if (!coasting) tug(d);
+}, { passive: false });
+// Touch: the page stays under your finger, then finishes in the direction of the flick.
+addEventListener('touchstart', e => {
+  if (drag) { held = null; return; } // moving a hollow dot, not the page
+  if (e.touches.length !== 1) { held = null; return; }
+  const y = e.touches[0].clientY;
+  held = { y, base: live ? pos : stop, moved: false, trail: [[performance.now(), y]] };
+}, { passive: true });
+addEventListener('touchmove', e => {
+  if (!held || e.touches.length !== 1) return;
+  if (e.cancelable) e.preventDefault();
+  const y = e.touches[0].clientY, now = performance.now();
+  if (!held.moved && Math.abs(y - held.y) < 6) return;
+  held.moved = true; held.trail.push([now, y]);
+  while (now - held.trail[0][0] > 90 && held.trail.length > 2) held.trail.shift();
+  if (still.matches) return;
+  wake(); rate = 45;
+  aim = Math.max(0, Math.min(LAST, Math.max(stop - 1, Math.min(stop + 1, held.base + (held.y - y) / (dy * .85)))));
+}, { passive: false });
+for (const n of ['touchend', 'touchcancel']) addEventListener(n, () => {
+  const t = held; held = null;
+  if (!t || !t.moved) return;
+  const a = t.trail[0], b = t.trail[t.trail.length - 1], late = performance.now() - b[0] > 80;
+  const speed = late ? 0 : (a[1] - b[1]) / Math.max(16, b[0] - a[0]) * 1000 / dy;
+  const end = t.base + (t.y - b[1]) / (dy * .85) + speed * .2 - stop;
+  go(stop + (end > .28 ? 1 : end < -.28 ? -1 : 0));
+});
+addEventListener('keydown', e => {
+  if (e.ctrlKey || e.metaKey || e.altKey || (e.key === ' ' && e.target.closest('a'))) return;
+  const by = { ArrowDown: 1, PageDown: 1, ' ': e.shiftKey ? -1 : 1, ArrowUp: -1, PageUp: -1, Home: -LAST, End: LAST }[e.key];
+  if (!by || (e.target.matches('input') && [' ', 'Home', 'End'].includes(e.key)) || (e.key === ' ' && e.target.matches('button'))) return;
+  e.preventDefault();
+  if (!e.repeat || !live) go(stop + by);
+});
+const ids = [...document.querySelectorAll('section')].map(s => s.id);
+document.querySelectorAll('header a').forEach(a => a.addEventListener('click', e => { e.preventDefault(); go(ids.indexOf(a.hash.slice(1))); }));
+const NAMES = ['Start', 'Monolith', 'ElectionTracker', 'StockTracker', 'DragonBot', 'Blog', 'Typing', 'Chess', 'Contact', 'Why 64 dots?'];
+$('#stops').innerHTML = NAMES.map(n => `<button type="button" aria-label="${n}" title="${n}"></button>`).join('');
+[...$('#stops').children].forEach((b, i) => b.addEventListener('click', () => go(i)));
+addEventListener('hashchange', () => { const i = ids.indexOf(location.hash.slice(1)); if (i >= 0) go(i); });
+let wasW = 0, wasH = 0;
+function resize() { // ignore the phone address bar and keyboard sliding in and out
+  if (innerWidth === wasW && (Math.abs(innerHeight - wasH) < 120 || document.activeElement.matches('input'))) return;
+  wasW = innerWidth; wasH = innerHeight;
+  layout(); vel = pull = 0; aim = stop; live = false; put(stop);
+}
+stop = Math.max(0, ids.indexOf(location.hash.slice(1)));
+history.scrollRestoration = 'manual';
+resize(); addEventListener('resize', resize); drawSum(); document.fonts?.ready.then(drawSum);
+requestAnimationFrame(draw);
+}
+</script>
+</body>
+</html>
