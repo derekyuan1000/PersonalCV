@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<base href="/octiq/3d/">
+<meta name="description" content="Turn, explode and look inside the OCTIQ 0xL1, a graphing calculator with a second Linux mode.">
+<meta property="og:title" content="OCTIQ 0xL1 3D model">
+<meta property="og:description" content="Turn, explode and look inside the OCTIQ 0xL1, a graphing calculator with a second Linux mode.">
+<meta property="og:image" content="https://derekyuan.co.uk/octiq/preview.jpg">
+<meta property="og:url" content="https://derekyuan.co.uk/octiq/3d/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg">
+<title>OCTIQ 0xL1 3D model</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400..600&family=Orbitron:wght@900&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#17181b);--ink:light-dark(#1c1d20,#f1f2f4);--body:light-dark(#45484f,#b9bdc4);--cap:light-dark(#5d6068,#9b9fa8);--line:light-dark(#c9ccd2,#3a3d44);--dot:light-dark(#cdd0d5,#3a3d44)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.5 "Hanken Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;overflow:hidden}
+#stage{position:fixed;inset:0;opacity:0;transition:opacity .7s}
+#stage.on{opacity:1}
+#stage canvas{display:block;width:100%;height:100%;touch-action:none;cursor:grab}
+#stage canvas:active{cursor:grabbing}
+header{position:fixed;top:0;left:0;padding:22px 26px;pointer-events:none;max-width:100%}
+h1{margin:0;font-size:30px;line-height:1.1;font-weight:600;letter-spacing:-.025em}
+header p{margin:6px 0 0;color:var(--body);font-size:16px;max-width:34ch;text-wrap:pretty}
+#bar{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);display:flex;gap:2px;flex-wrap:wrap;justify-content:center;width:max-content;max-width:calc(100% - 24px)}
+#bar button{font:500 16px/1 "Hanken Grotesk",system-ui,sans-serif;letter-spacing:-.005em;color:var(--body);background:none;border:0;border-radius:999px;min-height:42px;padding:0 15px;cursor:pointer;transition:background-color .2s,color .2s}
+#bar button:hover{color:var(--ink)}
+#bar button:focus-visible,summary:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+#bar button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+#load{position:fixed;inset:0;display:grid;place-content:center;justify-items:center;gap:20px;color:var(--cap);font-size:16px;pointer-events:none;transition:opacity .4s}
+#load.off{opacity:0}
+#dots{display:grid;grid-template-columns:repeat(8,14px);gap:0}
+#dots i{width:14px;height:14px;display:grid;place-items:center}
+#dots i::before{content:"";width:3.6px;height:3.6px;border-radius:50%;background:var(--dot);transition:transform .35s,background-color .35s}
+#dots i.on::before{background:var(--ink);transform:scale(2)}
+details{position:fixed;top:18px;right:22px;width:min(360px,calc(100% - 44px));font-size:16px}
+summary{cursor:pointer;font-weight:500;min-height:42px;display:flex;align-items:center;justify-content:flex-end;list-style:none;width:max-content;margin-left:auto;border-bottom:0}
+summary::-webkit-details-marker{display:none}
+summary span{border-bottom:2px solid var(--line);transition:border-color .2s}
+summary:hover span,details[open] summary span{border-color:var(--ink)}
+details ul{list-style:none;margin:4px 0 0;padding:14px 0 10px;max-height:62vh;overflow:auto;background:var(--bg)}
+details li{margin:0 0 14px;color:var(--ink)}
+details li b{display:block;font-weight:600}
+details li span{color:var(--body)}
+@media(max-width:640px){header p{display:none}header{padding:18px}h1{font-size:24px}#bar button{min-height:44px;padding:0 13px;font-size:15px}details{top:8px;right:16px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="stage"></div>
+<header>
+  <h1>OCTIQ 0xL1</h1>
+  <p>93 × 197 × 23 mm, flat on a desk. Drag to turn it, scroll or pinch to zoom, tap a key to press it.</p>
+</header>
+<details>
+  <summary><span>Design notes</span></summary>
+  <ul>
+    <li><b>The final version.</b> <span>Light blue-grey and white, with every label printed on the keys. The parts have the shapes of the print files, checked against the 1.0 board with all its components, the Pi, camera, battery and screen.</span></li>
+    <li><b>Labels.</b> <span>Black is what a key does. Blue is what it does after II, red after III, and pale grey is the letter or key it types in Linux mode.</span></li>
+    <li><b>Front shell.</b> <span>A 1.5 mm face with a 45° edge, right on top of the screen panel, and its own screw posts, so no standoffs or glue.</span></li>
+    <li><b>Screen lens.</b> <span>1.0 mm clear acrylic with a black border on its back, 0.2 mm smaller than its pocket so it drops in, sitting 0.65 mm proud: the raised frame that keeps the glass off the desk.</span></li>
+    <li><b>Keycaps.</b> <span>64 separate caps with 0.35 mm of room in their holes. A sloped rim under the face keeps them in without needing supports, and a pin sits 0.15 mm above each switch.</span></li>
+    <li><b>Dial.</b> <span>Pushes onto the encoder with a hex peg. There are three peg sizes; the middle one is shown.</span></li>
+    <li><b>Back shell.</b> <span>2 mm back with a 45° edge, so it prints flat without supports. Seven screws from behind: four M2 × 20 into the front shell, and three M2 × 16 along the bottom into the front shell's posts. Two more hold the board from the front.</span></li>
+    <li><b>Battery door.</b> <span>Two hooks and one M2 screw. A tab on the left uncovers the battery plug, and low ribs carry the foam that holds the cell.</span></li>
+    <li><b>Port recess.</b> <span>The USB-C sits in a scooped pocket so a cable plugs fully home through the thicker top wall.</span></li>
+    <li><b>Camera.</b> <span>Behind the middle of the screen, in a square collar, with a ring cut round the lens so you can see where it is.</span></li>
+    <li><b>Fixed by the board.</b> <span>USB-C at x 24 on top, coral power button at y 42 on the left, BOOT/RUN pinholes on the back, light pipe at (85.6, 4.7). The microSD is inside: open the back to change it.</span></li>
+    <li><a href="/octiq/simulator/" style="color:inherit">Try the simulator</a></li>
+  </ul>
+</details>
+<div id="load"><div id="dots" aria-hidden="true"></div><span id="loadText">Loading the case and its 64 keys</span></div>
+<nav id="bar" aria-label="Views">
+  <button id="vAngle" aria-pressed="true">Angle</button>
+  <button id="vFront" aria-pressed="false">Front</button>
+  <button id="vBack" aria-pressed="false">Back</button>
+  <button id="vSide" aria-pressed="false">Side</button>
+  <button id="vLinux" aria-pressed="false">Linux mode</button>
+  <button id="vXray" aria-pressed="false">See inside</button>
+  <button id="vBoard" aria-pressed="false">Board only</button>
+  <button id="vBatt" aria-pressed="false">Battery door</button>
+  <button id="vExplode" aria-pressed="false">Exploded</button>
+  <button id="vCut" aria-pressed="false">Cut in half</button>
+  <button id="vSpin" aria-pressed="false">Spin</button>
+</nav>
+
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/controls/OrbitControls.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/environments/RoomEnvironment.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/loaders/GLTFLoader.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/libs/meshopt_decoder.js"></script>
+<script>
+{
+// ---------- dimensions (mm). Face coords: x right, y down from the top-left corner of the printed 90 x 188 face.
+const W = 90, H = 188;                       // printed face (texture)
+const CX0 = -1.5, CX1 = 91.5, CY0 = -2.5, CY1 = 194;   // case outline: 1.5 mm past the face at the sides, 2.5 on top, a 6 mm chin
+const RTOP = 8, RBOT = 13;                   // plan corner radii; the board's r2 corners keep >= 2 mm of wall
+const RF = 3, RBMAX = 8;                     // front edge radius, back edge radius (max)
+const PCBF = -5.3, PCBB = -6.9;              // board front / back faces (z; the face is z = 0)
+const backDepth = y => 16.5;   // flat back: 16.5 mm behind the board
+const zBack = y => PCBB - backDepth(y);
+const S = (x, y) => [x - W / 2, H / 2 - y];  // face mm -> scene (y up)
+
+// ---------- renderer, scene, camera
+const stage = document.getElementById('stage');
+const renderer = new THREE.WebGLRenderer({antialias: true, alpha: true});
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.outputEncoding = THREE.sRGBEncoding;
+renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+stage.appendChild(renderer.domElement);
+const scene = new THREE.Scene();
+// a small photo studio to reflect: a big soft light above on the left, a long one on the right, a dim floor
+const ENV = (() => {
+  const room = new THREE.Scene(), lamp = (w, h, x, y, z, v) => { const p = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({color: new THREE.Color(v, v, v), side: THREE.DoubleSide})); p.position.set(x, y, z); p.lookAt(0, 0, 0); room.add(p); };
+  room.add(new THREE.Mesh(new THREE.BoxGeometry(40, 40, 40), new THREE.MeshBasicMaterial({color: new THREE.Color(0.62, 0.63, 0.65), side: THREE.BackSide})));
+  lamp(16, 11, -9, 13, 11, 5); lamp(4, 22, 17, 2, 6, 3.2); lamp(26, 3, 0, 17, -10, 2.4); lamp(40, 14, 0, -18, 4, 0.22);
+  return new THREE.PMREMGenerator(renderer).fromScene(room, 0.035).texture;
+})();
+const cam = new THREE.PerspectiveCamera(28, 1, 1, 4000);
+const ctl = new THREE.OrbitControls(cam, renderer.domElement);
+ctl.enableDamping = true; ctl.dampingFactor = 0.07; ctl.rotateSpeed = 0.75; ctl.enablePan = false; ctl.minDistance = 120; ctl.maxDistance = 1000;
+const sun = new THREE.DirectionalLight(0xffffff, 0.66); sun.position.set(-150, 210, 300); sun.castShadow = true;
+sun.shadow.mapSize.set(2048, 2048); sun.shadow.radius = 5; sun.shadow.bias = -0.0004; sun.shadow.normalBias = 0.25;
+Object.assign(sun.shadow.camera, {left: -130, right: 130, top: 130, bottom: -130, near: 120, far: 640});
+const fill = new THREE.DirectionalLight(0xffffff, 0.75); fill.position.set(160, 40, -300);   // the back isn't in the dark
+scene.add(sun, fill);
+const model = new THREE.Group(); scene.add(model);
+
+const loadTex = src => new Promise((ok, no) => new THREE.TextureLoader().load(src, t => {
+  t.encoding = THREE.sRGBEncoding; t.anisotropy = renderer.capabilities.getMaxAnisotropy(); ok(t);
+}, undefined, no));
+const lin = hex => new THREE.Color(hex).convertSRGBToLinear();
+function planarUV(g) {
+  const p = g.attributes.position, uv = new Float32Array(p.count * 2);
+  for (let i = 0; i < p.count; i++) { uv[2 * i] = (p.getX(i) + W / 2) / W; uv[2 * i + 1] = (p.getY(i) + H / 2) / H; }
+  g.setAttribute('uv', new THREE.BufferAttribute(uv, 2));
+}
+function shape(pts) {
+  const s = new THREE.Shape();
+  pts.forEach((p, i) => { const [x, y] = S(p[0], p[1]); i ? s.lineTo(x, y) : s.moveTo(x, y); });
+  return s;
+}
+function rrect(x, y, w, h, r, n = 10) {
+  const pts = [];
+  [[x + w - r, y + r, -90], [x + w - r, y + h - r, 0], [x + r, y + h - r, 90], [x + r, y + r, 180]].forEach(([cx, cy, a0]) => {
+    for (let i = 0; i <= n; i++) { const a = (a0 + 90 * i / n) * Math.PI / 180; pts.push([cx + r * Math.cos(a), cy + r * Math.sin(a)]); }
+  });
+  return pts;
+}
+
+// most common colour inside a key outline, for the key's sides
+function keyColour(img, pts) {
+  const xs = pts.map(p => p[0]), ys = pts.map(p => p[1]);
+  const x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys);
+  const inside = (x, y) => { let c = false; for (let i = 0, j = pts.length - 1; i < pts.length; j = i++) {
+    const [xi, yi] = pts[i], [xj, yj] = pts[j];
+    if ((yi > y) !== (yj > y) && x < (xj - xi) * (y - yi) / (yj - yi) + xi) c = !c; } return c; };
+  const count = {};
+  for (let gx = 0; gx <= 14; gx++) for (let gy = 0; gy <= 14; gy++) {
+    const x = x0 + (x1 - x0) * gx / 14, y = y0 + (y1 - y0) * gy / 14;
+    if (!inside(x, y)) continue;
+    const px = Math.min(img.width - 1, Math.round(x / W * img.width)), py = Math.min(img.height - 1, Math.round(y / H * img.height));
+    const k = (py * img.width + px) * 4, d = img.data, key = [d[k] >> 3, d[k + 1] >> 3, d[k + 2] >> 3].join(',');
+    count[key] = (count[key] || 0) + 1;
+  }
+  const best = Object.entries(count).sort((a, b) => b[1] - a[1])[0][0].split(',').map(v => (v * 8 + 4) / 255);
+  return new THREE.Color().setRGB(...best).convertSRGBToLinear();
+}
+
+// wordmark on the battery door, drawn as seen from behind
+// the lens: clear in the middle, black printed border
+function lensArt() {
+  const c = document.createElement('canvas'), k = 12, fw = 70.4, fh = 53.1;
+  c.width = Math.round(fw * k); c.height = Math.round(fh * k);
+  const g = c.getContext('2d');
+  g.fillStyle = 'rgba(12,14,17,1)'; g.fillRect(0, 0, c.width, c.height);
+  g.globalCompositeOperation = 'destination-out';
+  g.beginPath(); g.roundRect((11.1 - 9.8) * k, (10.1 - 9.3) * k, 67.8 * k, 51.6 * k, 1.6 * k); g.fill();
+  const t = new THREE.CanvasTexture(c); t.encoding = THREE.sRGBEncoding; return t;
+}
+// float copy of a (possibly quantized) glTF mesh in model coordinates
+function bake(mesh) {
+  mesh.updateWorldMatrix(true, false);
+  const g = mesh.geometry, p = g.attributes.position, n = g.attributes.normal, cnt = p.count;
+  const pos = new Float32Array(cnt * 3), nor = new Float32Array(cnt * 3), v = new THREE.Vector3();
+  const nm = new THREE.Matrix3().getNormalMatrix(mesh.matrixWorld);
+  for (let i = 0; i < cnt; i++) {
+    v.set(p.getX(i), p.getY(i), p.getZ(i)).applyMatrix4(mesh.matrixWorld); pos.set([v.x, v.y, v.z], i * 3);
+    if (n) { v.set(n.getX(i), n.getY(i), n.getZ(i)).applyMatrix3(nm).normalize(); nor.set([v.x, v.y, v.z], i * 3); }
+  }
+  const out = new THREE.BufferGeometry();
+  out.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+  if (n) out.setAttribute('normal', new THREE.BufferAttribute(nor, 3)); else out.computeVertexNormals();
+  if (g.index) out.setIndex(Array.from(g.index.array));
+  return out;
+}
+// split a geometry into two material groups: faces looking out of the front (z > zMin) and the rest
+function groupFaces(g, zMin) {
+  const idx = g.index.array, p = g.attributes.position, a = new THREE.Vector3(), b = new THREE.Vector3(), c = new THREE.Vector3();
+  const up = [], other = [];
+  for (let i = 0; i < idx.length; i += 3) {
+    a.fromBufferAttribute(p, idx[i]); b.fromBufferAttribute(p, idx[i + 1]); c.fromBufferAttribute(p, idx[i + 2]);
+    const nz = new THREE.Vector3().crossVectors(b.clone().sub(a), c.clone().sub(a)).normalize().z;
+    ((nz > 0.6 && Math.min(a.z, b.z, c.z) > zMin) ? up : other).push(idx[i], idx[i + 1], idx[i + 2]);
+  }
+  g.setIndex(up.concat(other)); g.clearGroups();
+  g.addGroup(0, up.length, 0); g.addGroup(up.length, other.length, 1);
+  return g;
+}
+async function loadGlb(file) {
+  const b64 = await fetch(file).then(r => r.text());
+  const bin = Uint8Array.from(atob(b64.trim()), ch => ch.charCodeAt(0)).buffer;
+  return new Promise((ok, no) => { const L = new THREE.GLTFLoader(); L.setMeshoptDecoder(MeshoptDecoder); L.parse(bin, '', ok, no); });
+}
+
+// one dot for each key: they fill as the parts arrive
+const dots = document.getElementById('dots'); for (let i = 0; i < 64; i++) dots.append(document.createElement('i'));
+let shown = 0, wanted = 6;
+const fillDots = setInterval(() => { if (shown < wanted) { dots.children[shown++].className = 'on'; } }, 14);
+const arrived = n => { wanted = Math.max(wanted, Math.round(64 * n)); };
+
+async function build() {
+  const [face, data, caseGltf] = await Promise.all([loadTex('face_normal.jpg'), fetch('keys.json').then(r => r.json()), loadGlb('case.glb.b64.txt')]);
+  arrived(0.55);
+  const m = data.meta;
+  const cv = document.createElement('canvas'); cv.width = face.image.width; cv.height = face.image.height;
+  const c2 = cv.getContext('2d'); c2.drawImage(face.image, 0, 0);
+  const img = c2.getImageData(0, 0, cv.width, cv.height);
+  const add = mesh => { model.add(mesh); return mesh; };
+  try { await document.fonts.load('900 40px Orbitron'); } catch (e) {}
+
+  const layer = {value: 0};              // 0: calculator mode, 1: Linux mode (only the screen and the light change)
+  const twoFaces = o => new THREE.MeshPhysicalMaterial(Object.assign({map: face}, o));
+  const capMat = twoFaces({roughness: 0.7, specularIntensity: 0.35});
+  const backCol = lin('#ccd4dd'), coral = lin('#e5534b'), graphite = lin('#2a2e35');
+  const parts = {};
+  caseGltf.scene.traverse(o => { if (o.isMesh) parts[o.name] = o; });
+  const P = name => { const p = parts[name]; if (!p) throw new Error('missing part ' + name); return bake(p); };
+  const caseParts = [], explode = [];   // explode: [object, offset vector]
+  const part = (mesh, off) => { add(mesh); caseParts.push(mesh); explode.push([mesh, new THREE.Vector3(...off)]); return mesh; };
+
+  // front shell: printed face on the front, two-tone sides like the face
+  const fg = groupFaces(P('front_shell'), -0.3); planarUV(fg);
+  const fcol = new Float32Array(fg.attributes.position.count * 3), ct = lin(m.top), cb = lin(m.bot);
+  for (let i = 0; i < fg.attributes.position.count; i++) { const y = H / 2 - fg.attributes.position.getY(i), c = y < m.seam ? ct : cb; fcol.set([c.r, c.g, c.b], i * 3); }
+  fg.setAttribute('color', new THREE.BufferAttribute(fcol, 3));
+  const sideMat = new THREE.MeshStandardMaterial({vertexColors: true, roughness: 0.55});
+  const front = part(new THREE.Mesh(fg, [capMat, sideMat]), [0, 0, 46]);
+
+  // keycaps: printed tops, sides in the key's colour
+  const caps = new THREE.Group(); part(caps, [0, 0, 28]);
+  for (const k of data.keys) {
+    const g = groupFaces(P('cap_' + k.id), 0.2); planarUV(g);
+    const cap = new THREE.Mesh(g, [twoFaces({roughness: 0.5, specularIntensity: 0.5}), new THREE.MeshStandardMaterial({color: keyColour(img, k.pts), roughness: 0.45})]); cap.userData.tone = cap.material.map(mt => mt.color.clone()); caps.add(cap);   // each its own, so that one can darken as it goes down
+  }
+  // screen lens
+  const lg = P('screen_lens'); planarUV(lg);
+  const lens = part(new THREE.Mesh(lg, new THREE.MeshPhysicalMaterial({color: 0xffffff, map: (() => { const t = lensArt(); t.offset.set(0, 0); return t; })(), transparent: true, roughness: 0.06, specularIntensity: 0.6, opacity: 1})), [0, 0, 60]);
+  // the lens texture covers the lens outline: remap its UVs
+  { const uv = lg.attributes.uv, p = lg.attributes.position;
+    for (let i = 0; i < p.count; i++) { const x = p.getX(i) + W / 2, y = H / 2 - p.getY(i); uv.setXY(i, (x - 9.8) / 70.4, 1 - (y - 9.3) / 53.1); } uv.needsUpdate = true; }
+  const dial = part(new THREE.Mesh(P('dial'), new THREE.MeshStandardMaterial({color: lin('#1c1d20'), roughness: 0.5})), [0, 0, 66]);
+  const led = part(new THREE.Mesh(P('light_pipe'), new THREE.MeshPhysicalMaterial({color: 0xdfe6ee, roughness: 0.15, transmission: 0.3, emissive: 0x31d17a, emissiveIntensity: 0})), [0, 0, 28]);
+  const button = part(new THREE.Mesh(P('side_button'), new THREE.MeshStandardMaterial({color: coral, roughness: 0.35})), [-16, 0, 0]);
+  const backMat = new THREE.MeshStandardMaterial({color: backCol, roughness: 0.6});
+  const back = part(new THREE.Mesh(P('back_shell'), backMat), [0, 0, -36]);
+  const door = part(new THREE.Mesh(P('battery_door'), backMat.clone()), [0, 0, -66]);
+  // hardware: screw heads in the back, rubber feet
+  const steel = new THREE.MeshStandardMaterial({color: 0xb9bec6, roughness: 0.3, metalness: 0.9});
+  // [x, y, seat of the head, length]: four M2 x 20 into the front shell, three M2 x 16 into its bosses at the bottom
+  for (const [x, y, seat, len] of [[6.35, 4.5, -21.5, 20], [76.5, 4.5, -21.5, 20], [5.6, 88.0, -21.5, 20], [5.6, 107.5, -21.5, 20], [15, 188.9, -18.35, 16], [45, 188.9, -18.35, 16], [75, 188.9, -18.35, 16]]) {
+    const s = new THREE.Mesh(new THREE.CylinderGeometry(1.9, 1.9, 1.3, 32), steel); s.rotation.x = Math.PI / 2; s.position.set(...S(x, y), seat - 0.65); back.add(s);
+    const sh = new THREE.Mesh(new THREE.CylinderGeometry(0.95, 0.95, len, 20), steel); sh.rotation.x = Math.PI / 2; sh.position.set(...S(x, y), seat + len / 2); back.add(sh);
+  }
+  const ds = new THREE.Mesh(new THREE.CylinderGeometry(1.0, 1.9, 1.0, 32), steel); ds.rotation.x = Math.PI / 2; ds.position.set(...S(45, 100.9), zBack(101) + 0.55); door.add(ds);
+  for (const [x, y] of [[17, 17], [73, 17], [17, 178], [73, 178]]) {
+    const f = new THREE.Mesh(new THREE.CylinderGeometry(3.0, 2.6, 1.9, 32), new THREE.MeshStandardMaterial({color: 0x1d1f23, roughness: 0.95}));
+    f.rotation.x = Math.PI / 2; f.position.set(...S(x, y), zBack(y) + 0.4 - 0.95); back.add(f);
+  }
+
+  // ---- inside the case: the real 1.0 board, the panel, the Pi, the camera and the battery
+  const interior = new THREE.Group(); model.add(interior);
+  const board = new THREE.Group(); interior.add(board);
+  document.getElementById('loadText').textContent = 'Loading the circuit board';
+  const gltf = await loadGlb('pcb.glb.b64.txt');
+  arrived(0.9);
+  const pcbScene = gltf.scene;                          // KiCad export: metres, y up, F.Cu on top
+  pcbScene.scale.setScalar(1000); pcbScene.rotation.x = Math.PI / 2; pcbScene.position.set(-W / 2, H / 2, PCBB);
+  board.add(pcbScene);
+  const resM = new THREE.MeshStandardMaterial({color: 0x1c1c1e, roughness: 0.5}), capM = new THREE.MeshStandardMaterial({color: lin('#b8915e'), roughness: 0.5});
+  for (const q of await fetch('passives.json').then(r => r.json())) {
+    const pm = new THREE.Mesh(new THREE.BoxGeometry(q.l, q.w, q.h), q.c ? capM : resM);
+    pm.rotation.z = q.a; pm.position.set(...S(q.x, q.y), q.back ? PCBB - q.h / 2 : PCBF + q.h / 2); board.add(pm);
+  }
+  // the 3.2" panel (3.60 mm with its touch film, on 0.2 mm tape): its glass shows the screen art
+  const pg = new THREE.BoxGeometry(77.70, 55.04, 3.60);
+  pg.translate(...S((8.99 + 86.69) / 2, (8.38 + 63.42) / 2), PCBF + 0.2 + 1.8); planarUV(pg);
+  const panel = new THREE.Mesh(pg, [0, 1, 2, 3].map(() => new THREE.MeshStandardMaterial({color: 0x1a1c20, roughness: 0.4})).concat([capMat, new THREE.MeshStandardMaterial({color: 0xcfd4da})]));
+  model.add(panel); explode.push([panel, new THREE.Vector3(0, 0, 10)]);
+  // what the software shows, lit by itself: a graph, and the Linux menu on the Linux layer
+  const SCR = {x: 12.6, y: 11.6, w: 64.8, h: 48.6};
+  const [pic, picLinux] = await Promise.all([loadTex('screen.png'), loadTex('screen_linux.png')]);
+  for (const t of [pic, picLinux]) { t.magFilter = THREE.LinearFilter; t.minFilter = THREE.LinearMipmapLinearFilter; }
+  const lit = new THREE.MeshBasicMaterial({map: pic, toneMapped: false});
+  lit.onBeforeCompile = sh => { sh.uniforms.map2 = {value: picLinux}; sh.uniforms.layer = layer; sh.fragmentShader = 'uniform sampler2D map2;\nuniform float layer;\n' + sh.fragmentShader.replace('#include <map_fragment>', 'diffuseColor *= mix(texture2D(map, vUv), texture2D(map2, vUv), layer);'); };
+  const screen = new THREE.Mesh(new THREE.PlaneGeometry(SCR.w, SCR.h), lit); screen.position.set(...S(SCR.x + SCR.w / 2, SCR.y + SCR.h / 2), PCBF + 0.2 + 3.6 + 0.03); panel.add(screen);
+  // Raspberry Pi Zero 2 WH, face down in its socket (socket 8.5 mm + 2.5 mm header spacer)
+  const pi = new THREE.Group(); interior.add(pi);
+  const piTop = PCBB - 8.5 - 2.5;
+  const piB = new THREE.Mesh(new THREE.ExtrudeGeometry(shape(rrect(12.5, 66, 65, 30, 3)), {depth: 1.0, bevelEnabled: false}), new THREE.MeshStandardMaterial({color: lin('#1f6b3f'), roughness: 0.5}));
+  piB.position.z = piTop - 1.0; pi.add(piB);
+  const blk = new THREE.MeshStandardMaterial({color: 0x161616, roughness: 0.4});
+  const hdr = new THREE.Mesh(new THREE.BoxGeometry(51, 5, 2.5), blk); hdr.position.set(...S(45, 69.5), piTop + 1.25); pi.add(hdr);
+  const soc = new THREE.Mesh(new THREE.BoxGeometry(15, 15, 1.2), blk); soc.position.set(...S(42, 84), piTop + 0.6); pi.add(soc);
+  const sdc = new THREE.Mesh(new THREE.BoxGeometry(15, 11, 1.3), new THREE.MeshStandardMaterial({color: 0x9aa0a6, roughness: 0.3, metalness: 0.7})); sdc.position.set(...S(19.5, 84), piTop + 0.65); pi.add(sdc);
+  // camera: 25 x 24 mm OV5647 board, lens holder in the back shell's collar
+  const camMod = new THREE.Group(); interior.add(camMod);
+  const zIn = zBack(36) + 2.0;
+  const camPcb = new THREE.Mesh(new THREE.BoxGeometry(25, 24, 1), new THREE.MeshStandardMaterial({color: lin('#1f6b3f'), roughness: 0.5}));
+  camPcb.position.set(...S(45, 36), zIn + 5.5); camMod.add(camPcb);
+  const holder = new THREE.Mesh(new THREE.BoxGeometry(8.5, 8.5, 5), blk); holder.position.set(...S(45, 36), zIn + 2.5); camMod.add(holder);
+  const glassL = new THREE.Mesh(new THREE.CylinderGeometry(2.0, 2.0, 0.6, 32), new THREE.MeshPhysicalMaterial({color: 0x05070a, roughness: 0.05, clearcoat: 1}));
+  glassL.rotation.x = Math.PI / 2; glassL.position.set(...S(45, 36), zIn - 0.2); camMod.add(glassL);
+  const rib = new THREE.CatmullRomCurve3([new THREE.Vector3(...S(45, 48), zIn + 6.2), new THREE.Vector3(...S(60, 60), zIn + 7), new THREE.Vector3(...S(77, 70), zIn + 7.5), new THREE.Vector3(...S(77, 81), piTop - 0.2)]);
+  camMod.add(new THREE.Mesh(new THREE.TubeGeometry(rib, 40, 0.6, 6), new THREE.MeshStandardMaterial({color: lin('#d9b45a'), roughness: 0.6})));
+  // 805060 Li-ion pouch: 60 x 50 x 8 mm on 1 mm foam
+  const battery = new THREE.Group(); interior.add(battery);
+  const cellZ0 = PCBB - 1.0, cellT = 8;
+  const cell = new THREE.Mesh(new THREE.ExtrudeGeometry(shape(rrect(17, 103, 60, 50, 1.5)), {depth: cellT - 1, bevelEnabled: true, bevelThickness: 0.5, bevelSize: 0.5, bevelOffset: -0.5, bevelSegments: 3}),
+    new THREE.MeshStandardMaterial({color: lin('#b9c3cd'), roughness: 0.35, metalness: 0.5}));
+  cell.position.z = cellZ0 - cellT + 0.5; battery.add(cell);
+  const lc = document.createElement('canvas'); lc.width = 1200; lc.height = 1000;
+  const lg2 = lc.getContext('2d'); lg2.fillStyle = '#1f6fd1'; lg2.fillRect(0, 0, 1200, 1000);
+  lg2.fillStyle = '#fff'; lg2.textAlign = 'center'; lg2.font = 'bold 150px system-ui, sans-serif'; lg2.fillText('805060', 600, 380);
+  lg2.font = '600 90px system-ui, sans-serif'; lg2.fillText('3.7 V  3000 mAh', 600, 540); lg2.font = '500 70px system-ui, sans-serif'; lg2.fillText('Li-ion polymer', 600, 680);
+  const lt = new THREE.CanvasTexture(lc); lt.encoding = THREE.sRGBEncoding;
+  const label = new THREE.Mesh(new THREE.PlaneGeometry(56, 46), new THREE.MeshStandardMaterial({map: lt, roughness: 0.5}));
+  label.rotation.y = Math.PI; label.position.set(...S(47, 128), cellZ0 - cellT - 0.02); battery.add(label);
+  for (const [dy, colr] of [[-1, 0xd23a2f], [1, 0x1a1a1a]]) {   // lead to the battery socket J4
+    const curve = new THREE.CatmullRomCurve3([new THREE.Vector3(...S(17, 121 + dy), cellZ0 - 4), new THREE.Vector3(...S(12.5, 121 + dy), cellZ0 - 6.5), new THREE.Vector3(...S(7, 121 + dy), PCBB - 6)]);
+    battery.add(new THREE.Mesh(new THREE.TubeGeometry(curve, 24, 0.45, 8), new THREE.MeshStandardMaterial({color: colr, roughness: 0.5})));
+  }
+  // remember each case material's normal look, for the see-through mode
+  const caseMats = new Map();
+  caseParts.forEach(o => o.traverse(c => { if (c.isMesh) [].concat(c.material).forEach(mt => caseMats.set(mt, {t: mt.transparent, op: mt.opacity, dw: mt.depthWrite, at: mt.alphaTest})); }));
+  model.traverse(o => { if (!o.isMesh) return; [].concat(o.material).forEach(mt => { if ('envMapIntensity' in mt) { mt.envMap = ENV; mt.envMapIntensity = 0.5; } mt.needsUpdate = true; }); o.receiveShadow = o !== screen && o !== lens; o.castShadow = o !== screen && o !== lens; });
+  // the desk under it: only a soft shadow, and only from the front
+  const dc = document.createElement('canvas'); dc.width = 640; dc.height = 1000; const dg = dc.getContext('2d'), k = 640 / 192; dg.fillRect(0, 0, 640, 1000);
+  for (const [blur, a, x, y] of [[46, 0.2, 7, 12], [15, 0.24, 2.5, 4]]) {   // drawn far away, so that only its shadow falls on the canvas
+    dg.shadowColor = `rgba(255,255,255,${a})`; dg.shadowBlur = blur * 2; dg.shadowOffsetX = 5000 + x * k; dg.shadowOffsetY = y * k;
+    dg.beginPath(); dg.roundRect(-5000 + (192 - 90) / 2 * k, (300 - 192) / 2 * k, 90 * k, 192 * k, 13 * k); dg.fill();
+  }
+  const desk = new THREE.Mesh(new THREE.PlaneGeometry(192, 300), new THREE.MeshBasicMaterial({color: lin('#14161c'), alphaMap: new THREE.CanvasTexture(dc), transparent: true, depthWrite: false})); desk.position.set(0, (CY0 + CY1) / -2 + H / 2, zBack(0) - 1.6); desk.renderOrder = -1; model.add(desk);
+  arrived(1);
+  return {data, caps, dial, button, desk, layer, led, caseParts, caseMats, interior, board, pi, camMod, battery, door, panel, explode};
+}
+
+// ---------- movement: one critically damped spring for everything, so nothing jumps, overshoots or stops dead
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+class Spring {
+  constructor(x = 0, pace = 6) { this.x = this.g = x; this.v = 0; this.pace = pace; }
+  step(dt) {   // true while it moves
+    if (this.x === this.g && this.v === 0) return false;
+    const w = this.pace, d = this.x - this.g, e = Math.exp(-w * dt), t = (this.v + w * d) * dt;
+    this.v = (this.v - w * t) * e; this.x = this.g + (d + t) * e;
+    if (still || (Math.abs(this.x - this.g) < 1e-4 && Math.abs(this.v) < 1e-3)) { this.x = this.g; this.v = 0; }
+    return true;
+  }
+}
+
+// ---------- views
+const btn = id => document.getElementById(id);
+// where from; the last number: how much further away than the front, which just fits above the buttons
+const views = {vAngle: [190, -200, 430, 1.03], vFront: [0, 0, 500, 1], vBack: [0.5, 0, -500, 1], vSide: [480, 60, 190, 1.03]};
+let fit = 480;
+const eye = {r: new Spring(0, 4.6), phi: new Spring(0, 4.6), theta: new Spring(0, 4.6)};
+let flying = false, dirty = true, spin = false;
+const turn = new Spring(0, 4), sph = new THREE.Spherical();
+function fly(x, y, zz, far) {   // round the model on a sphere, never through it
+  const z = new THREE.Spherical().setFromVector3(new THREE.Vector3(x, y, zz)); z.radius = fit * far; sph.setFromVector3(cam.position);
+  if (!flying) for (const k of ['r', 'phi', 'theta']) eye[k].v = 0;
+  let d = z.theta - sph.theta; d = Math.atan2(Math.sin(d), Math.cos(d));
+  eye.r.x = sph.radius; eye.phi.x = sph.phi; eye.theta.x = sph.theta;
+  eye.r.g = z.radius; eye.phi.g = z.phi; eye.theta.g = sph.theta + d; flying = true;
+}
+const press = (id, on) => btn(id).setAttribute('aria-pressed', on);
+const unview = () => { for (const v in views) press(v, false); };
+function setView(id) { fly(...views[id]); for (const v in views) press(v, v === id); }
+for (const v in views) btn(v).addEventListener('click', () => setView(v));
+// a drag takes over from a flight and leaves the named views; a tap (on a key) doesn't
+let from = null;
+renderer.domElement.addEventListener('pointerdown', e => { from = [e.clientX, e.clientY]; });
+addEventListener('pointermove', e => { if (from && Math.hypot(e.clientX - from[0], e.clientY - from[1]) > 4) { from = null; flying = false; unview(); } });
+addEventListener('pointerup', () => { from = null; });
+renderer.domElement.addEventListener('wheel', () => { flying = false; }, {passive: true});
+ctl.addEventListener('change', () => { dirty = true; });
+
+function resize() {
+  const w = stage.clientWidth, h = stage.clientHeight; if (!w || !h) return;
+  renderer.setSize(w, h, false); cam.aspect = w / h; cam.fov = w / h < 0.8 ? 40 : 29;
+  const bar = document.getElementById('bar').offsetHeight + 30, top = 34, tan = Math.tan(cam.fov * Math.PI / 360), was = fit;
+  cam.setViewOffset(w, h, 0, (bar - top) / 2, w, h); dirty = true;   // in the middle of what the buttons leave free
+  fit = Math.max(216 / (2 * tan) * h / Math.max(120, h - bar - top), 118 / (2 * tan * cam.aspect));
+  ctl.maxDistance = Math.max(1000, fit * 1.8); cam.position.multiplyScalar(fit / was); eye.r.g *= fit / was; eye.r.x *= fit / was;
+}
+cam.position.set(0, 0, fit); new ResizeObserver(resize).observe(stage); resize();
+{ const v = still ? views.vAngle : [40, -60, 640, 1.4]; cam.position.set(v[0], v[1], v[2]).setLength(fit * v[3]); } ctl.update();   // it arrives from the front
+
+let model3d = null;
+build().then(st => {
+  model3d = st;
+  const S1 = (g = 0, pace = 6) => new Spring(g, pace);
+  const show = {xray: S1(), board: S1(), cut: S1(0, 4.5), explode: S1(0, 3.6), door: S1(0, 5), layer: S1(0, 7)};
+  let mode = 'case', open = false, linux = false, clipping = false;
+
+  function apply() {
+    show.xray.g = mode === 'xray' ? 1 : 0; show.board.g = mode === 'board' ? 1 : 0; show.cut.g = mode === 'cut' ? 1 : 0; show.explode.g = mode === 'explode' ? 1 : 0; show.door.g = open ? 1 : 0;
+    press('vXray', mode === 'xray'); press('vBoard', mode === 'board'); press('vCut', mode === 'cut'); press('vExplode', mode === 'explode'); press('vBatt', open);
+  }
+  const toggle = (id, m, then) => btn(id).addEventListener('click', () => { mode = mode === m ? 'case' : m; if (mode === 'board' || mode === 'explode' || mode === 'cut') open = false; apply(); if (mode === m && then) then(); });
+  toggle('vXray', 'xray'); toggle('vBoard', 'board', () => setView('vBack'));
+  toggle('vExplode', 'explode', () => { fly(560, -110, 120, 1.2); unview(); });
+  toggle('vCut', 'cut', () => { fly(420, 40, 120, 1); unview(); });
+  btn('vBatt').addEventListener('click', () => { open = !open; if (open && mode !== 'xray') mode = 'case'; apply(); if (open) { fly(-170, -150, -430, 1.04); unview(); } });
+  btn('vLinux').addEventListener('click', () => { linux = !linux; press('vLinux', linux); show.layer.g = linux ? 1 : 0; });
+  btn('vSpin').addEventListener('click', () => { spin = !spin; press('vSpin', spin); if (!spin) turn.g = Math.ceil(model.rotation.y / (2 * Math.PI) - 0.05) * 2 * Math.PI; });
+
+  // the parts that travel furthest leave first
+  const far = Math.max(...st.explode.map(([, o]) => o.length()));
+  const parts = st.explode.map(([o, off]) => ({o, off, late: 0.35 * (1 - off.length() / far)}));
+  const ease = t => t * t * (3 - 2 * t), between = (t, a, b) => Math.min(1, Math.max(0, (t - a) / (b - a)));
+  const doorAway = new THREE.Vector3(0, -124, -22);
+  const keepLeft = new THREE.Plane(new THREE.Vector3(-1, 0, 0), 0), cutPlane = keepLeft.clone();
+  const allMats = new Set(); model.traverse(o => { if (o.isMesh) [].concat(o.material).forEach(mt => allMats.add(mt)); });
+  const side = new Map(); allMats.forEach(mt => side.set(mt, mt.side));
+  renderer.localClippingEnabled = true;
+
+  function place() {
+    const ex = show.explode.x, door = ease(show.door.x), x = show.xray.x, gone = show.board.x;
+    for (const {o, off, late} of parts) o.position.copy(off).multiplyScalar(ease(between(ex, late, late + 0.65)));
+    st.door.position.addScaledVector(doorAway, door);
+    st.caseParts.forEach(o => { o.visible = gone < 0.995; o.traverse(c => { if (c.isMesh && c.userData.casts === undefined) c.userData.casts = c.castShadow; if (c.isMesh) c.castShadow = c.userData.casts && x < 0.5 && gone < 0.5; }); });
+    st.caseMats.forEach((was, mt) => {
+      const clear = x > 0.001 || gone > 0.001, tr = clear || was.t;
+      if (mt.transparent !== tr) { mt.transparent = tr; mt.needsUpdate = true; }
+      mt.opacity = was.op * (1 - 0.86 * ease(x)) * (1 - ease(gone)); mt.depthWrite = clear ? x < 0.3 && gone < 0.3 && was.dw : was.dw;
+    });
+    if (door > 0.001) { const mt = st.door.material; if (!mt.transparent) { mt.transparent = true; mt.needsUpdate = true; } mt.opacity *= 1 - between(door, 0.45, 0.95); }
+    st.door.visible = gone < 0.995 && door < 0.95;   // off, and out of the way
+    st.pi.visible = st.camMod.visible = st.battery.visible = gone < 0.5;
+    const cuts = show.cut.x > 0.001;
+    if (cuts !== clipping) { clipping = cuts; allMats.forEach(mt => { mt.clippingPlanes = cuts ? [cutPlane] : []; mt.side = cuts ? THREE.DoubleSide : side.get(mt); mt.clipShadows = true; mt.needsUpdate = true; }); }
+    keepLeft.constant = 50 * (1 - ease(show.cut.x));
+    st.desk.material.opacity = (1 - between(ex, 0, 0.4)) * (1 - gone) * (1 - show.cut.x) * (1 - 0.6 * x);
+    st.layer.value = show.layer.x; st.led.material.emissiveIntensity = 1.4 * show.layer.x;
+    renderer.shadowMap.needsUpdate = true;
+  }
+
+  // ---------- keys: press one with a finger or the mouse
+  const ray = new THREE.Raycaster(), at = new THREE.Vector2(), pressed = new Map(), el = renderer.domElement;
+  const keyAt = e => {
+    if (show.xray.x > 0.5 || show.board.x > 0.1 || show.cut.x > 0.1) return null;
+    const r = el.getBoundingClientRect(); at.set((e.clientX - r.left) / r.width * 2 - 1, 1 - (e.clientY - r.top) / r.height * 2); ray.setFromCamera(at, cam);
+    if (ray.ray.direction.clone().applyQuaternion(model.quaternion.clone().invert()).z > -0.15) return null;   // from behind or edge-on
+    const hit = ray.intersectObjects(st.caps.children, false)[0]; return hit ? hit.object : null;
+  };
+  el.addEventListener('pointerdown', e => { const k = keyAt(e); if (k) { k.userData.s.g = 1; pressed.set(e.pointerId, k); } });
+  const release = e => { const k = pressed.get(e.pointerId); if (k) { pressed.delete(e.pointerId); setTimeout(() => { k.userData.s.g = 0; }, 70); } };
+  addEventListener('pointerup', release); addEventListener('pointercancel', release);
+  el.addEventListener('pointermove', e => { if (e.pointerType === 'mouse' && !e.buttons) el.style.cursor = keyAt(e) ? 'pointer' : ''; });
+  st.caps.children.forEach(c => { c.userData.s = new Spring(0, 38); });
+
+  place(); renderer.shadowMap.autoUpdate = false; renderer.shadowMap.needsUpdate = true;
+  st.step = dt => {
+    let moved = false, held = false;
+    for (const k in show) moved = show[k].step(dt) || moved;
+    for (const c of st.caps.children) if (c.userData.s.step(dt)) { const x = c.userData.s.x; c.position.z = -1.15 * x; c.material.forEach((mt, i) => mt.color.copy(c.userData.tone[i]).multiplyScalar(1 - 0.24 * x)); held = true; }
+    if (moved) place();
+    if (spin && !still) { turn.v += (0.4 - turn.v) * Math.min(1, 3 * dt); turn.x = turn.g = turn.x + turn.v * dt; held = true; }
+    else if (turn.step(dt)) held = true;
+    if (held) { model.rotation.y = turn.x; if (Math.abs(turn.x - turn.g) < 1e-4 && !spin && turn.v === 0) { model.rotation.y = turn.x = turn.g = 0; } renderer.shadowMap.needsUpdate = true; }
+    if (moved || held) { model.updateMatrixWorld(); cutPlane.copy(keepLeft).applyMatrix4(model.matrixWorld); dirty = true; }
+  };
+  renderer.compile(scene, cam);
+  setTimeout(() => { btn('load').classList.add('off'); stage.classList.add('on'); setView('vAngle'); setTimeout(() => btn('load').remove(), 500); }, still ? 0 : 420);
+  window.octiq = {st, show, views, setView, keyAt, project: (x, y) => { const q = new THREE.Vector3(...S(x, y), 1).applyMatrix4(model.matrixWorld).project(cam); return [(q.x + 1) / 2 * stage.clientWidth, (1 - q.y) / 2 * stage.clientHeight]; }, settled: () => !flying && Object.values(show).every(s => s.x === s.g)};
+}).catch(err => { console.error(err); btn('dots').remove(); btn('loadText').textContent = 'The model could not load: ' + err.message; });
+
+let last = performance.now();
+function frame(now) {
+  const dt = Math.min(0.05, Math.max(0.001, (now - last) / 1000)); last = now;
+  if (flying) {
+    let any = false; for (const k in eye) any = eye[k].step(dt) || any;
+    sph.set(eye.r.x, eye.phi.x, eye.theta.x).makeSafe(); cam.position.setFromSpherical(sph); dirty = true;
+    if (!any) flying = false;
+  }
+  if (model3d && model3d.step) model3d.step(dt);
+  ctl.update();
+  if (dirty) { dirty = false; renderer.render(scene, cam); }   // nothing moved: nothing to draw, and the battery lasts
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+}
+</script>
+</body>
+</html>

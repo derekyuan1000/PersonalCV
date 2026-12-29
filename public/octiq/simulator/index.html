@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<base href="/octiq/simulator/">
+<meta name="description" content="Try the OCTIQ 0xL1, a graphing calculator with a second Linux mode, in your browser.">
+<meta property="og:title" content="OCTIQ 0xL1 simulator">
+<meta property="og:description" content="Try the OCTIQ 0xL1, a graphing calculator with a second Linux mode, in your browser.">
+<meta property="og:image" content="https://derekyuan.co.uk/octiq/preview.jpg">
+<meta property="og:url" content="https://derekyuan.co.uk/octiq/simulator/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg">
+<title>OCTIQ 0xL1 simulator</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Orbitron:wght@900&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <span class="logo">OCTIQ</span><span class="model"><i>0x</i>L1</span>
+  <span class="title">simulator</span>
+  <span id="badge" class="pill">loading…</span>
+</header>
+<main class="layout">
+  <section class="device"><div id="face"></div></section>
+  <details id="panel" class="panel">
+    <summary>Device panel</summary>
+    <div id="panelBody"></div>
+  </details>
+</main>
+<footer class="credits"><a href="/octiq/3d/">3D model</a> <a href="/octiq/credits.html">Credits and licences</a></footer>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
