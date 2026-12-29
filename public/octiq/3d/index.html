@@ -224,7 +224,7 @@ const fillDots = setInterval(() => { if (shown < wanted) { dots.children[shown++
 const arrived = n => { wanted = Math.max(wanted, Math.round(64 * n)); };
 
 async function build() {
-  const [face, data, caseGltf] = await Promise.all([loadTex('face_normal.jpg'), fetch('keys.json').then(r => r.json()), loadGlb('case.glb.b64.txt')]);
+  const [face, ripples, data, caseGltf] = await Promise.all([loadTex('face_normal.jpg'), loadTex('ripples.jpg'), fetch('keys.json').then(r => r.json()), loadGlb('case.glb.b64.txt')]);
   arrived(0.55);
   const m = data.meta;
   const cv = document.createElement('canvas'); cv.width = face.image.width; cv.height = face.image.height;
@@ -249,7 +249,8 @@ async function build() {
   for (let i = 0; i < fg.attributes.position.count; i++) { const y = H / 2 - fg.attributes.position.getY(i), c = y < m.seam ? ct : cb; fcol.set([c.r, c.g, c.b], i * 3); }
   fg.setAttribute('color', new THREE.BufferAttribute(fcol, 3));
   const sideMat = new THREE.MeshStandardMaterial({vertexColors: true, roughness: 0.55});
-  const front = part(new THREE.Mesh(fg, [capMat, sideMat]), [0, 0, 46]);
+  ripples.encoding = THREE.LinearEncoding;   // the front's soft ripples, 1.9 mm apart and 0.13 mm deep
+  const front = part(new THREE.Mesh(fg, [twoFaces({roughness: 0.6, specularIntensity: 0.45, normalMap: ripples, normalScale: new THREE.Vector2(0.6, 0.6)}), sideMat]), [0, 0, 46]);
 
   // keycaps: printed tops, sides in the key's colour
   const caps = new THREE.Group(); part(caps, [0, 0, 28]);
